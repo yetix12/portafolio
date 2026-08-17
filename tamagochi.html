@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🐾 PixelPaws · Mascota Virtual con Menús Desplegables</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes retro pixeladas -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           ESTILOS GLOBALES RETRO
+           ============================================================ */
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-panel: #16213e;
+            --bg-card: #0f3460;
+            --accent-gold: #e94560;
+            --accent-green: #4ecca3;
+            --text-light: #f5f5f5;
+            --border-pixel: #2d4059;
+            --shadow-pixel: #0a0a1a;
+            --hunger-color: #ff6b6b;
+            --happiness-color: #ffd93d;
+            --energy-color: #6bcf7f;
+            --xp-color: #a78bfa;
+            --coin-color: #fbbf24;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(233,69,96,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(78,204,163,0.1) 0%, transparent 50%),
+                linear-gradient(45deg, rgba(0,0,0,0.2) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(0,0,0,0.2) 25%, transparent 25%);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            font-family: 'VT323', 'Press Start 2P', monospace;
+            image-rendering: pixelated;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0.5rem;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Clases para pixel art */
+        .pixelated {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .pixel-border {
+            border: 4px solid var(--border-pixel);
+            box-shadow: 
+                0 0 0 2px #0a0a1a,
+                8px 8px 0 var(--shadow-pixel),
+                inset 0 0 20px rgba(0,0,0,0.3);
+            border-radius: 8px;
+        }
+
+        .pixel-border-sm {
+            border: 3px solid var(--border-pixel);
+            box-shadow: 4px 4px 0 var(--shadow-pixel);
+            border-radius: 6px;
+        }
+
+        /* Botones retro */
+        .btn-retro {
+            background: linear-gradient(180deg, #e94560 0%, #c23152 100%);
+            border: 3px solid #1a1a2e;
+            border-bottom: 6px solid #0a0a1a;
+            border-right: 5px solid #0a0a1a;
+            color: white;
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+            transition: all 0.08s ease;
+            box-shadow: 0 5px 0 #0a0a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .btn-retro::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            height: 40%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+        }
+
+        .btn-retro:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #0a0a1a;
+            border-bottom-width: 2px;
+            border-right-width: 3px;
+        }
+
+        .btn-retro:hover:not(:disabled) {
+            background: linear-gradient(180deg, #ff6b8a 0%, #e94560 100%);
+        }
+
+        .btn-retro:disabled {
+            background: #4a4a5a;
+            border-bottom-color: #2a2a3a;
+            border-right-color: #2a2a3a;
+            color: #999;
+            cursor: not-allowed;
+            box-shadow: 0 3px 0 #1a1a2a;
+            transform: translateY(2px);
+            opacity: 0.6;
+        }
+
+        .btn-retro-green {
+            background: linear-gradient(180deg, #4ecca3 0%, #3a9b7a 100%);
+        }
+
+        .btn-retro-green:hover:not(:disabled) {
+            background: linear-gradient(180deg, #6bdfc0 0%, #4ecca3 100%);
+        }
+
+        /* Animaciones */
+        @keyframes respiracion {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes saltar {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-30px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-15px); }
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes aparecer {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes brillar {
+            0%, 100% { box-shadow: 0 0 10px rgba(255,255,255,0.3); }
+            50% { box-shadow: 0 0 30px rgba(255,255,255,0.7); }
+        }
+
+        .mascota-respirando {
+            animation: respiracion 3s infinite ease-in-out;
+        }
+
+        .mascota-feliz {
+            animation: saltar 1.5s infinite ease-in-out;
+        }
+
+        .mascota-durmiendo {
+            animation: none;
+            opacity: 0.85;
+            filter: saturate(0.6) brightness(0.8);
+        }
+
+        .mascota-jugando {
+            animation: girar 2s infinite linear;
+        }
+
+        .mascota-flotando {
+            animation: flotar 2s infinite ease-in-out;
+        }
+
+        /* Menús desplegables */
+        .menu-desplegable {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            padding: 0;
+        }
+
+        .menu-desplegable.activo {
+            max-height: 1000px;
+            padding: 1rem 0;
+            animation: aparecer 0.3s ease-out;
+        }
+
+        .menu-titulo {
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .menu-titulo:hover {
+            transform: translateX(5px);
+        }
+
+        .flecha-menu {
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .menu-titulo.activo .flecha-menu {
+            transform: rotate(90deg);
+        }
+
+        /* Barras de estado */
+        .stat-bar-bg {
+            background: #1a1a2e;
+            border: 3px solid #2d4059;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            height: 25px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .stat-fill {
+            height: 100%;
+            transition: width 0.3s ease-out, background-color 0.3s;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .stat-fill::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 5px;
+            right: 5px;
+            height: 40%;
+            background: rgba(255,255,255,0.4);
+            border-radius: 8px;
+        }
+
+        /* Contenedor principal de la mascota */
+        .mascota-principal {
+            animation: flotar 3s infinite ease-in-out;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .mascota-principal:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* Selector de mascotas */
+        .mascota-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+            background: var(--bg-card);
+            border-radius: 8px;
+        }
+
+        .mascota-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--accent-gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .mascota-card.seleccionada {
+            border-color: var(--accent-gold);
+            background: #1e3a5f;
+            box-shadow: 0 0 20px rgba(233,69,96,0.5);
+        }
+
+        /* Inputs retro */
+        .input-retro {
+            background: #f5f5f5;
+            border: 3px solid #2d4059;
+            color: #1a1a2e;
+            font-family: 'VT323', monospace;
+            font-size: 1.4rem;
+            padding: 0.5rem;
+            width: 100%;
+            outline: none;
+            box-shadow: inset 3px 3px 0 rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .label-retro {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+        }
+
+        /* Monedas y XP */
+        .coin-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(251,191,36,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 2px solid var(--coin-color);
+        }
+
+        .xp-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(167,139,250,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 2px solid var(--xp-color);
+        }
+
+        /* Modal de juegos */
+        .modal-juego {
+            background: rgba(26,26,46,0.95);
+            border: 5px solid var(--accent-gold);
+            box-shadow: 0 0 40px rgba(233,69,96,0.5);
+            border-radius: 12px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            padding: 1.5rem;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: aparecer 0.3s ease-out;
+        }
+
+        /* Juegos */
+        .game-area {
+            background: #0a0a1a;
+            border: 3px solid #2d4059;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .reaction-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 5px solid #2d4059;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: absolute;
+        }
+
+        .memory-card {
+            width: 55px;
+            height: 55px;
+            background: #2d4059;
+            border: 3px solid #0a0a1a;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border-radius: 4px;
+        }
+
+        .color-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 4px solid #2d4059;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: #1a1a2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e94560;
+            border: 3px solid #1a1a2e;
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mascota-principal {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="max-w-7xl mx-auto">
+        <!-- ENCABEZADO PRINCIPAL -->
+        <div class="text-center mb-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-white tracking-widest uppercase" style="font-family: 'Press Start 2P', cursive; text-shadow: 5px 5px 0 #e94560, 10px 10px 0 #0a0a1a;">
+                🐾 PixelPaws
+            </h1>
+            
+            <!-- Monedas y XP en la parte superior -->
+            <div class="flex justify-center gap-3 mt-3 flex-wrap">
+                <div class="coin-display text-xl">
+                    <span>🪙</span>
+                    <span id="contadorMonedas">50</span>
+                </div>
+                <div class="xp-display text-xl">
+                    <span>⭐</span>
+                    <span id="contadorXP">0</span>
+                </div>
+                <div class="text-xl bg-gray-800 px-4 py-1 rounded-full border-2 border-gray-600">
+                    Nivel <span id="nivelMascota">1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR PRINCIPAL -->
+        <div class="flex flex-col lg:flex-row gap-4">
+            
+            <!-- ÁREA CENTRAL: MASCOTA EN CUERPO COMPLETO -->
+            <div class="flex-1 lg:w-2/3 flex flex-col items-center justify-center">
+                <!-- Panel de la mascota grande -->
+                <div class="bg-[#16213e] pixel-border p-4 w-full text-center relative overflow-hidden">
+                    <!-- Decoración de fondo -->
+                    <div class="absolute top-2 left-2 text-2xl opacity-20">✦</div>
+                    <div class="absolute top-2 right-2 text-2xl opacity-20">✦</div>
+                    <div class="absolute bottom-2 left-2 text-2xl opacity-20">✦</div>
+                    <div class="absolute bottom-2 right-2 text-2xl opacity-20">✦</div>
+                    
+                    <!-- Nombre de la mascota -->
+                    <h2 id="nombreMascotaDisplay" class="text-3xl md:text-4xl text-white font-bold uppercase tracking-wider mb-2" style="font-family: 'Press Start 2P';">
+                        Michi
+                    </h2>
+                    
+                    <!-- Tipo de mascota -->
+                    <p id="tipoMascotaDisplay" class="text-lg text-gray-400 mb-4">Gato</p>
+                    
+                    <!-- Sprite de la mascota en cuerpo completo -->
+                    <div id="spriteContainer" class="mascota-principal mx-auto pixelated flex items-center justify-center" style="width: 250px; height: 250px; image-rendering: pixelated;">
+                        <!-- Se inyecta por JS -->
+                    </div>
+                    
+                    <!-- Barras de estado debajo de la mascota -->
+                    <div class="mt-4 max-w-md mx-auto space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-20 text-right text-white font-bold text-sm">🍖</span>
+                            <div class="flex-1 stat-bar-bg">
+                                <div id="barraHambre" class="stat-fill" style="width: 30%; background-color: #ff6b6b;"></div>
+                            </div>
+                            <span id="valorHambre" class="w-8 text-white text-lg">30</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-20 text-right text-white font-bold text-sm">😊</span>
+                            <div class="flex-1 stat-bar-bg">
+                                <div id="barraFelicidad" class="stat-fill" style="width: 80%; background-color: #ffd93d;"></div>
+                            </div>
+                            <span id="valorFelicidad" class="w-8 text-white text-lg">80</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-20 text-right text-white font-bold text-sm">⚡</span>
+                            <div class="flex-1 stat-bar-bg">
+                                <div id="barraEnergia" class="stat-fill" style="width: 50%; background-color: #6bcf7f;"></div>
+                            </div>
+                            <span id="valorEnergia" class="w-8 text-white text-lg">50</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botones de acción rápida -->
+                <div class="flex gap-3 mt-4 flex-wrap justify-center">
+                    <button id="btnAlimentar" class="btn-retro">
+                        <span>🍎</span> Comer
+                    </button>
+                    <button id="btnJugar" class="btn-retro-green">
+                        <span>🎾</span> Jugar
+                    </button>
+                    <button id="btnDormir" class="btn-retro">
+                        <span>💤</span> Dormir
+                    </button>
+                </div>
+                <div id="contenedorDespertar" class="mt-3 w-full max-w-xs"></div>
+            </div>
+
+            <!-- COLUMNA DERECHA: MENÚS DESPLEGABLES -->
+            <div class="flex-1 lg:w-1/3 space-y-3 mt-4 lg:mt-0">
+                
+                <!-- MENÚ: SELECCIÓN DE MASCOTA -->
+                <div class="bg-[#16213e] pixel-border">
+                    <div class="menu-titulo p-4 flex justify-between items-center cursor-pointer" data-menu="menuMascotas">
+                        <h3 class="text-2xl text-white uppercase font-bold" style="font-family: 'Press Start 2P';">🐾 Mascotas</h3>
+                        <span class="flecha-menu text-2xl text-white">▶</span>
+                    </div>
+                    <div id="menuMascotas" class="menu-desplegable px-4">
+                        <div class="grid grid-cols-2 gap-3 pb-4" id="selectorMascotas">
+                            <!-- Se generan por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENÚ: PERSONALIZACIÓN -->
+                <div class="bg-[#16213e] pixel-border">
+                    <div class="menu-titulo p-4 flex justify-between items-center cursor-pointer" data-menu="menuPersonalizar">
+                        <h3 class="text-2xl text-white uppercase font-bold" style="font-family: 'Press Start 2P';">🎨 Personalizar</h3>
+                        <span class="flecha-menu text-2xl text-white">▶</span>
+                    </div>
+                    <div id="menuPersonalizar" class="menu-desplegable px-4">
+                        <!-- Nombre -->
+                        <div class="mb-4">
+                            <label class="label-retro">Nombre</label>
+                            <input type="text" id="inputNombre" class="input-retro" placeholder="Escribe un nombre..." maxlength="20" value="Michi">
+                        </div>
+                        <!-- Accesorios -->
+                        <div>
+                            <label class="label-retro">Accesorios</label>
+                            <div class="grid grid-cols-2 gap-2 pb-4" id="selectorAccesorios">
+                                <!-- Se generan por JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENÚ: JUEGOS -->
+                <div class="bg-[#16213e] pixel-border">
+                    <div class="menu-titulo p-4 flex justify-between items-center cursor-pointer" data-menu="menuJuegos">
+                        <h3 class="text-2xl text-white uppercase font-bold" style="font-family: 'Press Start 2P';">🎮 Juegos</h3>
+                        <span class="flecha-menu text-2xl text-white">▶</span>
+                    </div>
+                    <div id="menuJuegos" class="menu-desplegable px-4">
+                        <div class="grid grid-cols-2 gap-3 pb-4">
+                            <button class="btn-retro game-btn" data-juego="reaccion">
+                                <span>⚡</span> Reflejos
+                            </button>
+                            <button class="btn-retro-green game-btn" data-juego="memoria">
+                                <span>🧠</span> Memoria
+                            </button>
+                            <button class="btn-retro game-btn" data-juego="simon">
+                                <span>🔴</span> Simón Dice
+                            </button>
+                            <button class="btn-retro-green game-btn" data-juego="colores">
+                                <span>🎨</span> Colores
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENÚ: LOGROS -->
+                <div class="bg-[#16213e] pixel-border">
+                    <div class="menu-titulo p-4 flex justify-between items-center cursor-pointer" data-menu="menuLogros">
+                        <h3 class="text-2xl text-white uppercase font-bold" style="font-family: 'Press Start 2P';">🏆 Logros</h3>
+                        <span class="flecha-menu text-2xl text-white">▶</span>
+                    </div>
+                    <div id="menuLogros" class="menu-desplegable px-4">
+                        <div class="space-y-2 pb-4" id="listaLogros">
+                            <!-- Se generan por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENÚ: ESTADÍSTICAS -->
+                <div class="bg-[#16213e] pixel-border">
+                    <div class="menu-titulo p-4 flex justify-between items-center cursor-pointer" data-menu="menuStats">
+                        <h3 class="text-2xl text-white uppercase font-bold" style="font-family: 'Press Start 2P';">📊 Estadísticas</h3>
+                        <span class="flecha-menu text-2xl text-white">▶</span>
+                    </div>
+                    <div id="menuStats" class="menu-desplegable px-4">
+                        <div class="space-y-2 pb-4 text-lg">
+                            <div class="flex justify-between">
+                                <span>Juegos jugados:</span>
+                                <span id="statJuegosJugados">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Nivel:</span>
+                                <span id="statNivel">1</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Monedas totales:</span>
+                                <span id="statMonedas">50</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>XP total:</span>
+                                <span id="statXP">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL PARA JUEGOS -->
+    <div id="modalJuego" class="modal-juego hidden">
+        <div class="flex justify-between items-center mb-3">
+            <h3 id="tituloJuego" class="text-2xl text-white font-bold uppercase" style="font-family: 'Press Start 2P';">Juego</h3>
+            <button id="btnCerrarJuego" class="btn-retro text-lg px-3 py-1">✕</button>
+        </div>
+        <div id="contenidoJuego" class="game-area"></div>
+        <div id="resultadoJuego" class="mt-3 text-center"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ============================================================
+            // DATOS DE MASCOTAS DISPONIBLES
+            // ============================================================
+            const MASCOTAS_DISPONIBLES = [
+                { 
+                    id: 'gato', 
+                    nombre: 'Gato', 
+                    emoji: '🐱', 
+                    colorBase: '#f4a261', 
+                    colorDetalle: '#e76f51',
+                    descripcion: 'Clásico y cariñoso',
+                    rareza: 'comun'
+                },
+                { 
+                    id: 'perro', 
+                    nombre: 'Perro', 
+                    emoji: '🐶', 
+                    colorBase: '#d4a373', 
+                    colorDetalle: '#b5835a',
+                    descripcion: 'Leal y enérgico',
+                    rareza: 'comun'
+                },
+                { 
+                    id: 'conejo', 
+                    nombre: 'Conejo', 
+                    emoji: '🐰', 
+                    colorBase: '#f8f9fa', 
+                    colorDetalle: '#dee2e6',
+                    descripcion: 'Suave y saltarín',
+                    rareza: 'comun'
+                },
+                { 
+                    id: 'dragon', 
+                    nombre: 'Dragón', 
+                    emoji: '🐉', 
+                    colorBase: '#6c9a6c', 
+                    colorDetalle: '#4a7a4a',
+                    descripcion: 'Místico y sabio',
+                    rareza: 'epico'
+                },
+                { 
+                    id: 'panda', 
+                    nombre: 'Panda', 
+                    emoji: '🐼', 
+                    colorBase: '#f0f0f0', 
+                    colorDetalle: '#2d2d2d',
+                    descripcion: 'Tranquilo y adorable',
+                    rareza: 'raro'
+                },
+                { 
+                    id: 'zorro', 
+                    nombre: 'Zorro', 
+                    emoji: '🦊', 
+                    colorBase: '#e85d04', 
+                    colorDetalle: '#f48c06',
+                    descripcion: 'Astuto y veloz',
+                    rareza: 'raro'
+                },
+                { 
+                    id: 'unicornio', 
+                    nombre: 'Unicornio', 
+                    emoji: '🦄', 
+                    colorBase: '#f8c8dc', 
+                    colorDetalle: '#ffb6c1',
+                    descripcion: 'Mágico y único',
+                    rareza: 'legendario'
+                },
+                { 
+                    id: 'robot', 
+                    nombre: 'Robot', 
+                    emoji: '🤖', 
+                    colorBase: '#b0c4de', 
+                    colorDetalle: '#778899',
+                    descripcion: 'Tecnológico y genial',
+                    rareza: 'epico'
+                },
+            ];
+
+            // Accesorios disponibles
+            const ACCESORIOS = [
+                { id: 'ninguno', nombre: 'Nada', icono: '🚫', color: 'transparente' },
+                { id: 'sombrero', nombre: 'Sombrero', icono: '🎩', color: '#2c3e50' },
+                { id: 'corbata', nombre: 'Corbata', icono: '👔', color: '#e74c3c' },
+                { id: 'lazo', nombre: 'Lazo', icono: '🎀', color: '#e84393' },
+                { id: 'gafas', nombre: 'Gafas', icono: '🕶️', color: '#34495e' },
+                { id: 'capa', nombre: 'Capa', icono: '🦸', color: '#8e44ad' },
+                { id: 'corona', nombre: 'Corona', icono: '👑', color: '#fbbf24' },
+                { id: 'bufanda', nombre: 'Bufanda', icono: '🧣', color: '#ef4444' },
+            ];
+
+            // ============================================================
+            // ESTADO GLOBAL DE LA MASCOTA
+            // ============================================================
+            const mascota = {
+                nombre: 'Michi',
+                tipo: 'gato',
+                colorBase: '#f4a261',
+                colorDetalle: '#e76f51',
+                accesorio: 'ninguno',
+                hambre: 30,
+                felicidad: 80,
+                energia: 50,
+                monedas: 50,
+                xp: 0,
+                nivel: 1,
+                durmiendo: false,
+                estadoVisual: 'feliz',
+                temporizadorDormir: null,
+                intervaloTiempo: null,
+                logros: [],
+                juegosJugados: 0,
+            };
+
+            // Referencias DOM
+            const spriteContainer = document.getElementById('spriteContainer');
+            const panelMascota = document.getElementById('panelMascota');
+            const nombreMascotaDisplay = document.getElementById('nombreMascotaDisplay');
+            const tipoMascotaDisplay = document.getElementById('tipoMascotaDisplay');
+            const nivelMascota = document.getElementById('nivelMascota');
+            const contadorMonedas = document.getElementById('contadorMonedas');
+            const contadorXP = document.getElementById('contadorXP');
+            const barraHambre = document.getElementById('barraHambre');
+            const barraFelicidad = document.getElementById('barraFelicidad');
+            const barraEnergia = document.getElementById('barraEnergia');
+            const valorHambre = document.getElementById('valorHambre');
+            const valorFelicidad = document.getElementById('valorFelicidad');
+            const valorEnergia = document.getElementById('valorEnergia');
+            const btnAlimentar = document.getElementById('btnAlimentar');
+            const btnJugar = document.getElementById('btnJugar');
+            const btnDormir = document.getElementById('btnDormir');
+            const contenedorDespertar = document.getElementById('contenedorDespertar');
+            const selectorMascotas = document.getElementById('selectorMascotas');
+            const selectorAccesorios = document.getElementById('selectorAccesorios');
+            const inputNombre = document.getElementById('inputNombre');
+            const listaLogros = document.getElementById('listaLogros');
+            const modalJuego = document.getElementById('modalJuego');
+            const tituloJuego = document.getElementById('tituloJuego');
+            const contenidoJuego = document.getElementById('contenidoJuego');
+            const resultadoJuego = document.getElementById('resultadoJuego');
+            const btnCerrarJuego = document.getElementById('btnCerrarJuego');
+            const statJuegosJugados = document.getElementById('statJuegosJugados');
+            const statNivel = document.getElementById('statNivel');
+            const statMonedas = document.getElementById('statMonedas');
+            const statXP = document.getElementById('statXP');
+
+            // ============================================================
+            // FUNCIÓN PARA CREAR SPRITE SVG EN CUERPO COMPLETO
+            // ============================================================
+            function crearSpriteMascota(colorBase, colorDetalle, accesorio, estado = 'feliz', tipo = 'gato') {
+                const svgNS = "http://www.w3.org/2000/svg";
+                const svg = document.createElementNS(svgNS, "svg");
+                svg.setAttribute("viewBox", "0 0 80 100");
+                svg.setAttribute("width", "100%");
+                svg.setAttribute("height", "100%");
+                svg.setAttribute("shape-rendering", "crispEdges");
+                svg.style.imageRendering = "pixelated";
+
+                // Determinar estado
+                const durmiendo = estado === 'durmiendo';
+                const hambriento = estado === 'hambriento';
+                const feliz = estado === 'feliz';
+
+                // Cuerpo completo (cabeza + cuerpo + patas)
+                // Cabeza
+                const cabeza = document.createElementNS(svgNS, "rect");
+                cabeza.setAttribute("x", "20");
+                cabeza.setAttribute("y", "10");
+                cabeza.setAttribute("width", "40");
+                cabeza.setAttribute("height", "35");
+                cabeza.setAttribute("fill", colorBase);
+                cabeza.setAttribute("stroke", "#1a1a2e");
+                cabeza.setAttribute("stroke-width", "3");
+                cabeza.setAttribute("rx", "3");
+                svg.appendChild(cabeza);
+
+                // Cuerpo
+                const cuerpo = document.createElementNS(svgNS, "rect");
+                cuerpo.setAttribute("x", "15");
+                cuerpo.setAttribute("y", "45");
+                cuerpo.setAttribute("width", "50");
+                cuerpo.setAttribute("height", "35");
+                cuerpo.setAttribute("fill", colorBase);
+                cuerpo.setAttribute("stroke", "#1a1a2e");
+                cuerpo.setAttribute("stroke-width", "3");
+                cuerpo.setAttribute("rx", "2");
+                svg.appendChild(cuerpo);
+
+                // Patas delanteras
+                const pataIzq = document.createElementNS(svgNS, "rect");
+                pataIzq.setAttribute("x", "18");
+                pataIzq.setAttribute("y", "75");
+                pataIzq.setAttribute("width", "12");
+                pataIzq.setAttribute("height", "20");
+                pataIzq.setAttribute("fill", colorBase);
+                pataIzq.setAttribute("stroke", "#1a1a2e");
+                pataIzq.setAttribute("stroke-width", "3");
+                svg.appendChild(pataIzq);
+                const pataDer = document.createElementNS(svgNS, "rect");
+                pataDer.setAttribute("x", "50");
+                pataDer.setAttribute("y", "75");
+                pataDer.setAttribute("width", "12");
+                pataDer.setAttribute("height", "20");
+                pataDer.setAttribute("fill", colorBase);
+                pataDer.setAttribute("stroke", "#1a1a2e");
+                pataDer.setAttribute("stroke-width", "3");
+                svg.appendChild(pataDer);
+
+                // Orejas según tipo
+                if (tipo === 'conejo') {
+                    const orejaIzq = document.createElementNS(svgNS, "rect");
+                    orejaIzq.setAttribute("x", "22");
+                    orejaIzq.setAttribute("y", "0");
+                    orejaIzq.setAttribute("width", "8");
+                    orejaIzq.setAttribute("height", "12");
+                    orejaIzq.setAttribute("fill", colorBase);
+                    orejaIzq.setAttribute("stroke", "#1a1a2e");
+                    orejaIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(orejaIzq);
+                    const orejaDer = document.createElementNS(svgNS, "rect");
+                    orejaDer.setAttribute("x", "50");
+                    orejaDer.setAttribute("y", "0");
+                    orejaDer.setAttribute("width", "8");
+                    orejaDer.setAttribute("height", "12");
+                    orejaDer.setAttribute("fill", colorBase);
+                    orejaDer.setAttribute("stroke", "#1a1a2e");
+                    orejaDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(orejaDer);
+                } else if (tipo === 'dragon' || tipo === 'unicornio') {
+                    const cuernoIzq = document.createElementNS(svgNS, "polygon");
+                    cuernoIzq.setAttribute("points", "25,12 30,0 35,12");
+                    cuernoIzq.setAttribute("fill", "#fbbf24");
+                    cuernoIzq.setAttribute("stroke", "#1a1a2e");
+                    cuernoIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(cuernoIzq);
+                    const cuernoDer = document.createElementNS(svgNS, "polygon");
+                    cuernoDer.setAttribute("points", "45,12 50,0 55,12");
+                    cuernoDer.setAttribute("fill", "#fbbf24");
+                    cuernoDer.setAttribute("stroke", "#1a1a2e");
+                    cuernoDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(cuernoDer);
+                } else {
+                    const orejaIzq = document.createElementNS(svgNS, "polygon");
+                    orejaIzq.setAttribute("points", "22,12 28,0 34,12");
+                    orejaIzq.setAttribute("fill", colorBase);
+                    orejaIzq.setAttribute("stroke", "#1a1a2e");
+                    orejaIzq.setAttribute("stroke-width", "3");
+                    svg.appendChild(orejaIzq);
+                    const orejaDer = document.createElementNS(svgNS, "polygon");
+                    orejaDer.setAttribute("points", "46,12 52,0 58,12");
+                    orejaDer.setAttribute("fill", colorBase);
+                    orejaDer.setAttribute("stroke", "#1a1a2e");
+                    orejaDer.setAttribute("stroke-width", "3");
+                    svg.appendChild(orejaDer);
+                    // Interior de orejas
+                    const orejaIzqInt = document.createElementNS(svgNS, "polygon");
+                    orejaIzqInt.setAttribute("points", "25,12 28,5 31,12");
+                    orejaIzqInt.setAttribute("fill", colorDetalle);
+                    svg.appendChild(orejaIzqInt);
+                    const orejaDerInt = document.createElementNS(svgNS, "polygon");
+                    orejaDerInt.setAttribute("points", "49,12 52,5 55,12");
+                    orejaDerInt.setAttribute("fill", colorDetalle);
+                    svg.appendChild(orejaDerInt);
+                }
+
+                // Ojos según estado
+                if (durmiendo) {
+                    const lineaOjoIzq = document.createElementNS(svgNS, "line");
+                    lineaOjoIzq.setAttribute("x1", "28");
+                    lineaOjoIzq.setAttribute("y1", "28");
+                    lineaOjoIzq.setAttribute("x2", "36");
+                    lineaOjoIzq.setAttribute("y2", "28");
+                    lineaOjoIzq.setAttribute("stroke", "#1a1a2e");
+                    lineaOjoIzq.setAttribute("stroke-width", "3");
+                    lineaOjoIzq.setAttribute("stroke-linecap", "round");
+                    svg.appendChild(lineaOjoIzq);
+                    const lineaOjoDer = document.createElementNS(svgNS, "line");
+                    lineaOjoDer.setAttribute("x1", "44");
+                    lineaOjoDer.setAttribute("y1", "28");
+                    lineaOjoDer.setAttribute("x2", "52");
+                    lineaOjoDer.setAttribute("y2", "28");
+                    lineaOjoDer.setAttribute("stroke", "#1a1a2e");
+                    lineaOjoDer.setAttribute("stroke-width", "3");
+                    lineaOjoDer.setAttribute("stroke-linecap", "round");
+                    svg.appendChild(lineaOjoDer);
+                } else if (hambriento) {
+                    const ojoIzq = document.createElementNS(svgNS, "rect");
+                    ojoIzq.setAttribute("x", "26");
+                    ojoIzq.setAttribute("y", "24");
+                    ojoIzq.setAttribute("width", "10");
+                    ojoIzq.setAttribute("height", "8");
+                    ojoIzq.setAttribute("fill", "#fff");
+                    ojoIzq.setAttribute("stroke", "#1a1a2e");
+                    ojoIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(ojoIzq);
+                    const pupilaIzq = document.createElementNS(svgNS, "rect");
+                    pupilaIzq.setAttribute("x", "30");
+                    pupilaIzq.setAttribute("y", "26");
+                    pupilaIzq.setAttribute("width", "3");
+                    pupilaIzq.setAttribute("height", "4");
+                    pupilaIzq.setAttribute("fill", "#1a1a2e");
+                    svg.appendChild(pupilaIzq);
+                    const ojoDer = document.createElementNS(svgNS, "rect");
+                    ojoDer.setAttribute("x", "44");
+                    ojoDer.setAttribute("y", "24");
+                    ojoDer.setAttribute("width", "10");
+                    ojoDer.setAttribute("height", "8");
+                    ojoDer.setAttribute("fill", "#fff");
+                    ojoDer.setAttribute("stroke", "#1a1a2e");
+                    ojoDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(ojoDer);
+                    const pupilaDer = document.createElementNS(svgNS, "rect");
+                    pupilaDer.setAttribute("x", "48");
+                    pupilaDer.setAttribute("y", "26");
+                    pupilaDer.setAttribute("width", "3");
+                    pupilaDer.setAttribute("height", "4");
+                    pupilaDer.setAttribute("fill", "#1a1a2e");
+                    svg.appendChild(pupilaDer);
+                } else {
+                    const ojoIzq = document.createElementNS(svgNS, "rect");
+                    ojoIzq.setAttribute("x", "26");
+                    ojoIzq.setAttribute("y", "22");
+                    ojoIzq.setAttribute("width", "12");
+                    ojoIzq.setAttribute("height", "12");
+                    ojoIzq.setAttribute("fill", "#fff");
+                    ojoIzq.setAttribute("stroke", "#1a1a2e");
+                    ojoIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(ojoIzq);
+                    const pupilaIzq = document.createElementNS(svgNS, "circle");
+                    pupilaIzq.setAttribute("cx", "32");
+                    pupilaIzq.setAttribute("cy", "28");
+                    pupilaIzq.setAttribute("r", "4");
+                    pupilaIzq.setAttribute("fill", "#1a1a2e");
+                    svg.appendChild(pupilaIzq);
+                    const brilloIzq = document.createElementNS(svgNS, "circle");
+                    brilloIzq.setAttribute("cx", "34");
+                    brilloIzq.setAttribute("cy", "26");
+                    brilloIzq.setAttribute("r", "1.5");
+                    brilloIzq.setAttribute("fill", "#fff");
+                    svg.appendChild(brilloIzq);
+                    
+                    const ojoDer = document.createElementNS(svgNS, "rect");
+                    ojoDer.setAttribute("x", "42");
+                    ojoDer.setAttribute("y", "22");
+                    ojoDer.setAttribute("width", "12");
+                    ojoDer.setAttribute("height", "12");
+                    ojoDer.setAttribute("fill", "#fff");
+                    ojoDer.setAttribute("stroke", "#1a1a2e");
+                    ojoDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(ojoDer);
+                    const pupilaDer = document.createElementNS(svgNS, "circle");
+                    pupilaDer.setAttribute("cx", "48");
+                    pupilaDer.setAttribute("cy", "28");
+                    pupilaDer.setAttribute("r", "4");
+                    pupilaDer.setAttribute("fill", "#1a1a2e");
+                    svg.appendChild(pupilaDer);
+                    const brilloDer = document.createElementNS(svgNS, "circle");
+                    brilloDer.setAttribute("cx", "50");
+                    brilloDer.setAttribute("cy", "26");
+                    brilloDer.setAttribute("r", "1.5");
+                    brilloDer.setAttribute("fill", "#fff");
+                    svg.appendChild(brilloDer);
+                }
+
+                // Boca según estado
+                if (durmiendo) {
+                    const bocaDormir = document.createElementNS(svgNS, "ellipse");
+                    bocaDormir.setAttribute("cx", "40");
+                    bocaDormir.setAttribute("cy", "38");
+                    bocaDormir.setAttribute("rx", "5");
+                    bocaDormir.setAttribute("ry", "3");
+                    bocaDormir.setAttribute("fill", "#1a1a2e");
+                    svg.appendChild(bocaDormir);
+                } else if (hambriento) {
+                    const bocaTriste = document.createElementNS(svgNS, "path");
+                    bocaTriste.setAttribute("d", "M 34 38 Q 40 32 46 38");
+                    bocaTriste.setAttribute("stroke", "#1a1a2e");
+                    bocaTriste.setAttribute("stroke-width", "2");
+                    bocaTriste.setAttribute("fill", "none");
+                    svg.appendChild(bocaTriste);
+                } else {
+                    const boca = document.createElementNS(svgNS, "path");
+                    boca.setAttribute("d", "M 34 34 Q 40 42 46 34");
+                    boca.setAttribute("stroke", "#1a1a2e");
+                    boca.setAttribute("stroke-width", "2");
+                    boca.setAttribute("fill", "none");
+                    svg.appendChild(boca);
+                    const lengua = document.createElementNS(svgNS, "ellipse");
+                    lengua.setAttribute("cx", "40");
+                    lengua.setAttribute("cy", "38");
+                    lengua.setAttribute("rx", "4");
+                    lengua.setAttribute("ry", "2");
+                    lengua.setAttribute("fill", "#ff6b6b");
+                    svg.appendChild(lengua);
+                }
+
+                // Mejillas rosadas
+                const mejillaIzq = document.createElementNS(svgNS, "circle");
+                mejillaIzq.setAttribute("cx", "22");
+                mejillaIzq.setAttribute("cy", "32");
+                mejillaIzq.setAttribute("r", "4");
+                mejillaIzq.setAttribute("fill", "#ffb6c1");
+                mejillaIzq.setAttribute("opacity", "0.6");
+                svg.appendChild(mejillaIzq);
+                const mejillaDer = document.createElementNS(svgNS, "circle");
+                mejillaDer.setAttribute("cx", "58");
+                mejillaDer.setAttribute("cy", "32");
+                mejillaDer.setAttribute("r", "4");
+                mejillaDer.setAttribute("fill", "#ffb6c1");
+                mejillaDer.setAttribute("opacity", "0.6");
+                svg.appendChild(mejillaDer);
+
+                // Bigotes
+                for (let i = 0; i < 3; i++) {
+                    const bigoteIzq = document.createElementNS(svgNS, "line");
+                    bigoteIzq.setAttribute("x1", "12");
+                    bigoteIzq.setAttribute("y1", 28 + i*4);
+                    bigoteIzq.setAttribute("x2", "22");
+                    bigoteIzq.setAttribute("y2", 26 + i*4);
+                    bigoteIzq.setAttribute("stroke", "#1a1a2e");
+                    bigoteIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(bigoteIzq);
+                    const bigoteDer = document.createElementNS(svgNS, "line");
+                    bigoteDer.setAttribute("x1", "68");
+                    bigoteDer.setAttribute("y1", 28 + i*4);
+                    bigoteDer.setAttribute("x2", "58");
+                    bigoteDer.setAttribute("y2", 26 + i*4);
+                    bigoteDer.setAttribute("stroke", "#1a1a2e");
+                    bigoteDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(bigoteDer);
+                }
+
+                // Accesorios
+                if (accesorio === 'sombrero') {
+                    const sombreroAla = document.createElementNS(svgNS, "rect");
+                    sombreroAla.setAttribute("x", "16");
+                    sombreroAla.setAttribute("y", "6");
+                    sombreroAla.setAttribute("width", "48");
+                    sombreroAla.setAttribute("height", "6");
+                    sombreroAla.setAttribute("fill", "#2c3e50");
+                    sombreroAla.setAttribute("stroke", "#1a1a2e");
+                    sombreroAla.setAttribute("stroke-width", "2");
+                    svg.appendChild(sombreroAla);
+                    const sombreroCopa = document.createElementNS(svgNS, "rect");
+                    sombreroCopa.setAttribute("x", "32");
+                    sombreroCopa.setAttribute("y", "-2");
+                    sombreroCopa.setAttribute("width", "16");
+                    sombreroCopa.setAttribute("height", "10");
+                    sombreroCopa.setAttribute("fill", "#2c3e50");
+                    sombreroCopa.setAttribute("stroke", "#1a1a2e");
+                    sombreroCopa.setAttribute("stroke-width", "2");
+                    svg.appendChild(sombreroCopa);
+                } else if (accesorio === 'corbata') {
+                    const corbata = document.createElementNS(svgNS, "polygon");
+                    corbata.setAttribute("points", "35,42 45,42 40,55");
+                    corbata.setAttribute("fill", "#e74c3c");
+                    corbata.setAttribute("stroke", "#1a1a2e");
+                    corbata.setAttribute("stroke-width", "2");
+                    svg.appendChild(corbata);
+                } else if (accesorio === 'lazo') {
+                    const lazoIzq = document.createElementNS(svgNS, "polygon");
+                    lazoIzq.setAttribute("points", "28,36 38,40 28,44");
+                    lazoIzq.setAttribute("fill", "#e84393");
+                    lazoIzq.setAttribute("stroke", "#1a1a2e");
+                    lazoIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(lazoIzq);
+                    const lazoDer = document.createElementNS(svgNS, "polygon");
+                    lazoDer.setAttribute("points", "52,36 42,40 52,44");
+                    lazoDer.setAttribute("fill", "#e84393");
+                    lazoDer.setAttribute("stroke", "#1a1a2e");
+                    lazoDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(lazoDer);
+                } else if (accesorio === 'gafas') {
+                    const lenteIzq = document.createElementNS(svgNS, "circle");
+                    lenteIzq.setAttribute("cx", "32");
+                    lenteIzq.setAttribute("cy", "28");
+                    lenteIzq.setAttribute("r", "7");
+                    lenteIzq.setAttribute("fill", "rgba(52,73,94,0.7)");
+                    lenteIzq.setAttribute("stroke", "#1a1a2e");
+                    lenteIzq.setAttribute("stroke-width", "2");
+                    svg.appendChild(lenteIzq);
+                    const lenteDer = document.createElementNS(svgNS, "circle");
+                    lenteDer.setAttribute("cx", "48");
+                    lenteDer.setAttribute("cy", "28");
+                    lenteDer.setAttribute("r", "7");
+                    lenteDer.setAttribute("fill", "rgba(52,73,94,0.7)");
+                    lenteDer.setAttribute("stroke", "#1a1a2e");
+                    lenteDer.setAttribute("stroke-width", "2");
+                    svg.appendChild(lenteDer);
+                    const puente = document.createElementNS(svgNS, "line");
+                    puente.setAttribute("x1", "39");
+                    puente.setAttribute("y1", "28");
+                    puente.setAttribute("x2", "41");
+                    puente.setAttribute("y2", "28");
+                    puente.setAttribute("stroke", "#1a1a2e");
+                    puente.setAttribute("stroke-width", "2");
+                    svg.appendChild(puente);
+                } else if (accesorio === 'corona') {
+                    const corona = document.createElementNS(svgNS, "polygon");
+                    corona.setAttribute("points", "22,8 28,14 36,0 44,14 50,8 48,18 24,18");
+                    corona.setAttribute("fill", "#fbbf24");
+                    corona.setAttribute("stroke", "#1a1a2e");
+                    corona.setAttribute("stroke-width", "2");
+                    svg.appendChild(corona);
+                } else if (accesorio === 'bufanda') {
+                    const bufanda = document.createElementNS(svgNS, "rect");
+                    bufanda.setAttribute("x", "22");
+                    bufanda.setAttribute("y", "40");
+                    bufanda.setAttribute("width", "36");
+                    bufanda.setAttribute("height", "8");
+                    bufanda.setAttribute("fill", "#ef4444");
+                    bufanda.setAttribute("stroke", "#1a1a2e");
+                    bufanda.setAttribute("stroke-width", "2");
+                    svg.appendChild(bufanda);
+                }
+
+                return svg;
+            }
+
+            // ============================================================
+            // FUNCIONES DE UI
+            // ============================================================
+            function clamp(valor, min = 0, max = 100) {
+                return Math.min(max, Math.max(min, valor));
+            }
+
+            function actualizarSprite() {
+                while (spriteContainer.firstChild) spriteContainer.removeChild(spriteContainer.firstChild);
+                let estadoSprite = 'feliz';
+                if (mascota.durmiendo) estadoSprite = 'durmiendo';
+                else if (mascota.hambre > 65) estadoSprite = 'hambriento';
+                const sprite = crearSpriteMascota(mascota.colorBase, mascota.colorDetalle, mascota.accesorio, estadoSprite, mascota.tipo);
+                spriteContainer.appendChild(sprite);
+            }
+
+            function actualizarBarras() {
+                const hambre = clamp(mascota.hambre);
+                const felicidad = clamp(mascota.felicidad);
+                const energia = clamp(mascota.energia);
+                barraHambre.style.width = `${hambre}%`;
+                barraFelicidad.style.width = `${felicidad}%`;
+                barraEnergia.style.width = `${energia}%`;
+                valorHambre.textContent = hambre;
+                valorFelicidad.textContent = felicidad;
+                valorEnergia.textContent = energia;
+                barraHambre.style.backgroundColor = hambre > 70 ? '#ff4757' : '#ff6b6b';
+                barraFelicidad.style.backgroundColor = felicidad < 30 ? '#ff4757' : '#ffd93d';
+            }
+
+            function actualizarPanel() {
+                nombreMascotaDisplay.textContent = mascota.nombre || 'Sin nombre';
+                const tipoObj = MASCOTAS_DISPONIBLES.find(m => m.id === mascota.tipo);
+                tipoMascotaDisplay.textContent = tipoObj ? tipoObj.nombre : 'Mascota';
+                nivelMascota.textContent = mascota.nivel;
+                contadorMonedas.textContent = mascota.monedas;
+                contadorXP.textContent = mascota.xp;
+                statJuegosJugados.textContent = mascota.juegosJugados;
+                statNivel.textContent = mascota.nivel;
+                statMonedas.textContent = mascota.monedas;
+                statXP.textContent = mascota.xp;
+                
+                if (mascota.durmiendo) {
+                    spriteContainer.classList.add('mascota-durmiendo');
+                    spriteContainer.classList.remove('mascota-respirando', 'mascota-feliz', 'mascota-jugando');
+                } else if (mascota.felicidad > 80) {
+                    spriteContainer.classList.remove('mascota-durmiendo', 'mascota-respirando', 'mascota-jugando');
+                    spriteContainer.classList.add('mascota-feliz');
+                } else {
+                    spriteContainer.classList.remove('mascota-durmiendo', 'mascota-feliz', 'mascota-jugando');
+                    spriteContainer.classList.add('mascota-respirando');
+                }
+                
+                btnAlimentar.disabled = mascota.durmiendo;
+                btnJugar.disabled = mascota.durmiendo;
+                btnDormir.disabled = mascota.durmiendo;
+                
+                contenedorDespertar.innerHTML = '';
+                if (mascota.durmiendo) {
+                    const btnDespertar = document.createElement('button');
+                    btnDespertar.className = 'btn-retro w-full mt-3';
+                    btnDespertar.innerHTML = '<span>⏰</span> Despertar';
+                    btnDespertar.addEventListener('click', despertarMascota);
+                    contenedorDespertar.appendChild(btnDespertar);
+                }
+                
+                actualizarLogros();
+            }
+
+            function actualizarLogros() {
+                const logrosDefinidos = [
+                    { id: 'primer_juego', nombre: 'Primer Juego', descripcion: 'Juega tu primer juego', icono: '🎮' },
+                    { id: 'nivel_5', nombre: 'Nivel 5', descripcion: 'Alcanza el nivel 5', icono: '⭐' },
+                    { id: 'rico', nombre: 'Rico', descripcion: 'Consigue 200 monedas', icono: '🪙' },
+                    { id: 'feliz_max', nombre: 'Felicidad Máxima', descripcion: 'Alcanza 100 de felicidad', icono: '😊' },
+                ];
+                
+                listaLogros.innerHTML = '';
+                logrosDefinidos.forEach(logro => {
+                    const desbloqueado = mascota.logros.includes(logro.id);
+                    const div = document.createElement('div');
+                    div.className = `flex items-center gap-3 p-2 rounded ${desbloqueado ? 'bg-green-900 bg-opacity-50' : 'bg-gray-800 bg-opacity-30'}`;
+                    div.innerHTML = `
+                        <span class="text-xl">${logro.icono}</span>
+                        <div class="flex-1">
+                            <div class="font-bold ${desbloqueado ? 'text-green-400' : 'text-gray-500'}">${logro.nombre}</div>
+                            <div class="text-sm text-gray-400">${logro.descripcion}</div>
+                        </div>
+                        <span class="text-lg">${desbloqueado ? '✅' : '🔒'}</span>
+                    `;
+                    listaLogros.appendChild(div);
+                });
+            }
+
+            function verificarLogros() {
+                if (mascota.juegosJugados >= 1 && !mascota.logros.includes('primer_juego')) {
+                    mascota.logros.push('primer_juego');
+                    mascota.monedas += 20;
+                }
+                if (mascota.nivel >= 5 && !mascota.logros.includes('nivel_5')) {
+                    mascota.logros.push('nivel_5');
+                    mascota.monedas += 50;
+                }
+                if (mascota.monedas >= 200 && !mascota.logros.includes('rico')) {
+                    mascota.logros.push('rico');
+                }
+                if (mascota.felicidad >= 100 && !mascota.logros.includes('feliz_max')) {
+                    mascota.logros.push('feliz_max');
+                    mascota.monedas += 30;
+                }
+                actualizarLogros();
+            }
+
+            function ganarXP(cantidad) {
+                mascota.xp += cantidad;
+                const nivelAnterior = mascota.nivel;
+                mascota.nivel = Math.floor(mascota.xp / 100) + 1;
+                if (mascota.nivel > nivelAnterior) {
+                    mascota.monedas += 10 * (mascota.nivel - nivelAnterior);
+                    verificarLogros();
+                }
+                verificarLogros();
+            }
+
+            function actualizarTodo() {
+                actualizarBarras();
+                actualizarSprite();
+                actualizarPanel();
+                verificarLogros();
+            }
+
+            // ============================================================
+            // GENERAR SELECTORES DE MASCOTAS Y ACCESORIOS
+            // ============================================================
+            function renderizarSelectorMascotas() {
+                selectorMascotas.innerHTML = '';
+                MASCOTAS_DISPONIBLES.forEach(m => {
+                    const card = document.createElement('div');
+                    card.className = `mascota-card p-3 text-center border-2 border-gray-700 ${mascota.tipo === m.id ? 'seleccionada' : ''}`;
+                    card.innerHTML = `
+                        <div class="text-3xl mb-2">${m.emoji}</div>
+                        <div class="text-white font-bold text-sm">${m.nombre}</div>
+                        <div class="text-xs text-gray-400">${m.descripcion}</div>
+                        <div class="text-xs font-bold uppercase mt-1 ${
+                            m.rareza === 'legendario' ? 'text-yellow-400' :
+                            m.rareza === 'epico' ? 'text-purple-400' :
+                            m.rareza === 'raro' ? 'text-blue-400' : 'text-gray-400'
+                        }">${m.rareza}</div>
+                    `;
+                    card.addEventListener('click', () => seleccionarMascota(m.id));
+                    selectorMascotas.appendChild(card);
+                });
+            }
+
+            function renderizarSelectorAccesorios() {
+                selectorAccesorios.innerHTML = '';
+                ACCESORIOS.forEach(acc => {
+                    const btn = document.createElement('button');
+                    btn.className = `btn-retro text-sm ${mascota.accesorio === acc.id ? 'opacity-100 ring-4 ring-yellow-300' : 'opacity-70'}`;
+                    btn.innerHTML = `${acc.icono} ${acc.nombre}`;
+                    btn.addEventListener('click', () => {
+                        mascota.accesorio = acc.id;
+                        renderizarSelectorAccesorios();
+                        actualizarSprite();
+                    });
+                    selectorAccesorios.appendChild(btn);
+                });
+            }
+
+            function seleccionarMascota(id) {
+                const tipo = MASCOTAS_DISPONIBLES.find(m => m.id === id);
+                if (tipo) {
+                    mascota.tipo = id;
+                    mascota.colorBase = tipo.colorBase;
+                    mascota.colorDetalle = tipo.colorDetalle;
+                    renderizarSelectorMascotas();
+                    actualizarTodo();
+                }
+            }
+
+            // ============================================================
+            // LÓGICA DE ACCIONES BÁSICAS
+            // ============================================================
+            function alimentar() {
+                if (mascota.durmiendo) return;
+                mascota.hambre = clamp(mascota.hambre - 20);
+                mascota.felicidad = clamp(mascota.felicidad + 10);
+                mascota.energia = clamp(mascota.energia - 2);
+                actualizarTodo();
+            }
+
+            function jugar() {
+                if (mascota.durmiendo) return;
+                mascota.felicidad = clamp(mascota.felicidad + 25);
+                mascota.energia = clamp(mascota.energia - 15);
+                mascota.hambre = clamp(mascota.hambre + 15);
+                actualizarTodo();
+            }
+
+            function dormir() {
+                if (mascota.durmiendo) return;
+                mascota.durmiendo = true;
+                actualizarTodo();
+                
+                const duracionSueno = 5000;
+                const inicio = Date.now();
+                mascota.temporizadorDormir = setInterval(() => {
+                    if (Date.now() - inicio >= duracionSueno) {
+                        despertarMascota();
+                    } else {
+                        mascota.energia = clamp(mascota.energia + 5);
+                        mascota.hambre = clamp(mascota.hambre - 3);
+                        actualizarBarras();
+                        actualizarSprite();
+                    }
+                }, 1000);
+            }
+
+            function despertarMascota() {
+                if (mascota.temporizadorDormir) {
+                    clearInterval(mascota.temporizadorDormir);
+                    mascota.temporizadorDormir = null;
+                }
+                mascota.durmiendo = false;
+                actualizarTodo();
+            }
+
+            // ============================================================
+            // SISTEMA DE JUEGOS
+            // ============================================================
+            function iniciarJuego(tipo) {
+                resultadoJuego.innerHTML = '';
+                contenidoJuego.innerHTML = '';
+                
+                switch(tipo) {
+                    case 'reaccion':
+                        juegoReaccion();
+                        break;
+                    case 'memoria':
+                        juegoMemoria();
+                        break;
+                    case 'simon':
+                        juegoSimon();
+                        break;
+                    case 'colores':
+                        juegoColores();
+                        break;
+                }
+                
+                mascota.juegosJugados++;
+                modalJuego.classList.remove('hidden');
+            }
+
+            // Juego 1: Reflejos
+            function juegoReaccion() {
+                tituloJuego.textContent = '⚡ Juego de Reflejos';
+                contenidoJuego.innerHTML = `
+                    <div class="text-center">
+                        <h4 class="text-xl mb-4">Haz clic cuando el círculo aparezca</h4>
+                        <div class="relative h-64 bg-gray-900 rounded-lg overflow-hidden">
+                            <div id="circuloReaccion" class="reaction-btn bg-red-500 hidden" style="left: 50%; top: 50%;">
+                                ⚡
+                            </div>
+                        </div>
+                        <button id="btnIniciarReaccion" class="btn-retro mt-4">Iniciar</button>
+                    </div>
+                `;
+                
+                const btnIniciar = document.getElementById('btnIniciarReaccion');
+                const circulo = document.getElementById('circuloReaccion');
+                let tiempoInicio = 0;
+                let puntuacion = 0;
+                let intentos = 0;
+                
+                btnIniciar.addEventListener('click', () => {
+                    btnIniciar.style.display = 'none';
+                    circulo.classList.remove('hidden');
+                    circulo.style.left = Math.random() * 70 + 15 + '%';
+                    circulo.style.top = Math.random() * 70 + 15 + '%';
+                    tiempoInicio = Date.now();
+                });
+                
+                circulo.addEventListener('click', () => {
+                    intentos++;
+                    const tiempoReaccion = Date.now() - tiempoInicio;
+                    puntuacion += Math.max(0, 100 - tiempoReaccion);
+                    
+                    if (intentos < 5) {
+                        circulo.style.left = Math.random() * 70 + 15 + '%';
+                        circulo.style.top = Math.random() * 70 + 15 + '%';
+                        tiempoInicio = Date.now();
+                    } else {
+                        const recompensa = Math.floor(puntuacion / 10);
+                        mascota.monedas += recompensa;
+                        ganarXP(recompensa);
+                        resultadoJuego.innerHTML = `
+                            <div class="text-2xl text-green-400">¡Excelente! +${recompensa} monedas</div>
+                            <div class="text-xl text-yellow-400">+${recompensa} XP</div>
+                        `;
+                        actualizarTodo();
+                        circulo.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Juego 2: Memoria
+            function juegoMemoria() {
+                tituloJuego.textContent = '🧠 Juego de Memoria';
+                const emojis = ['🐱', '🐶', '🐰', '🐼', '🦊', '🐉'];
+                const pares = [...emojis, ...emojis];
+                const barajado = pares.sort(() => Math.random() - 0.5);
+                let cartasVolteadas = [];
+                let paresEncontrados = 0;
+                
+                contenidoJuego.innerHTML = `
+                    <div class="grid grid-cols-4 gap-3" id="gridMemoria">
+                        ${barajado.map((emoji, index) => `
+                            <div class="memory-card" data-index="${index}" data-emoji="${emoji}">
+                                ❓
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                const cartas = document.querySelectorAll('.memory-card');
+                cartas.forEach(carta => {
+                    carta.addEventListener('click', () => {
+                        if (carta.classList.contains('flipped') || carta.classList.contains('matched')) return;
+                        if (cartasVolteadas.length >= 2) return;
+                        
+                        carta.classList.add('flipped');
+                        carta.textContent = carta.dataset.emoji;
+                        cartasVolteadas.push(carta);
+                        
+                        if (cartasVolteadas.length === 2) {
+                            const [carta1, carta2] = cartasVolteadas;
+                            if (carta1.dataset.emoji === carta2.dataset.emoji) {
+                                carta1.classList.add('matched');
+                                carta2.classList.add('matched');
+                                cartasVolteadas = [];
+                                paresEncontrados++;
+                                
+                                if (paresEncontrados === emojis.length) {
+                                    const recompensa = 50;
+                                    mascota.monedas += recompensa;
+                                    ganarXP(20);
+                                    resultadoJuego.innerHTML = `
+                                        <div class="text-2xl text-green-400">¡Memoria perfecta! +${recompensa} monedas</div>
+                                        <div class="text-xl text-yellow-400">+20 XP</div>
+                                    `;
+                                    actualizarTodo();
+                                }
+                            } else {
+                                setTimeout(() => {
+                                    carta1.classList.remove('flipped');
+                                    carta2.classList.remove('flipped');
+                                    carta1.textContent = '❓';
+                                    carta2.textContent = '❓';
+                                    cartasVolteadas = [];
+                                }, 800);
+                            }
+                        }
+                    });
+                });
+            }
+
+            // Juego 3: Simón Dice
+            function juegoSimon() {
+                tituloJuego.textContent = '🔴 Juego de Simón Dice';
+                const colores = [
+                    { nombre: 'Rojo', color: '#ff4757', emoji: '🔴' },
+                    { nombre: 'Verde', color: '#2ed573', emoji: '🟢' },
+                    { nombre: 'Azul', color: '#1e90ff', emoji: '🔵' },
+                    { nombre: 'Amarillo', color: '#ffa502', emoji: '🟡' }
+                ];
+                let secuencia = [];
+                let secuenciaJugador = [];
+                let turno = 1;
+                let reproduciendo = false;
+                
+                contenidoJuego.innerHTML = `
+                    <div class="text-center">
+                        <h4 class="text-xl mb-4">Nivel ${turno}</h4>
+                        <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto">
+                            ${colores.map((c, i) => `
+                                <button class="color-btn" data-color="${i}" style="background-color: ${c.color};">
+                                    ${c.emoji}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <button id="btnIniciarSimon" class="btn-retro mt-4">Comenzar</button>
+                    </div>
+                `;
+                
+                const botones = document.querySelectorAll('.color-btn');
+                const btnIniciar = document.getElementById('btnIniciarSimon');
+                
+                function generarSecuencia() {
+                    secuencia = [];
+                    for (let i = 0; i < turno; i++) {
+                        secuencia.push(Math.floor(Math.random() * 4));
+                    }
+                }
+                
+                function reproducirSecuencia() {
+                    reproduciendo = true;
+                    botones.forEach(b => b.disabled = true);
+                    let i = 0;
+                    const intervalo = setInterval(() => {
+                        if (i >= secuencia.length) {
+                            clearInterval(intervalo);
+                            reproduciendo = false;
+                            botones.forEach(b => b.disabled = false);
+                            return;
+                        }
+                        const boton = botones[secuencia[i]];
+                        boton.style.transform = 'scale(1.3)';
+                        boton.style.boxShadow = '0 0 20px rgba(255,255,255,0.8)';
+                        setTimeout(() => {
+                            boton.style.transform = '';
+                            boton.style.boxShadow = '';
+                        }, 300);
+                        i++;
+                    }, 800);
+                }
+                
+                btnIniciar.addEventListener('click', () => {
+                    generarSecuencia();
+                    secuenciaJugador = [];
+                    reproducirSecuencia();
+                    btnIniciar.style.display = 'none';
+                });
+                
+                botones.forEach((boton, index) => {
+                    boton.addEventListener('click', () => {
+                        if (reproduciendo) return;
+                        secuenciaJugador.push(index);
+                        boton.style.transform = 'scale(1.3)';
+                        setTimeout(() => {
+                            boton.style.transform = '';
+                        }, 200);
+                        
+                        const esCorrecto = secuenciaJugador.every((v, i) => v === secuencia[i]);
+                        
+                        if (!esCorrecto) {
+                            resultadoJuego.innerHTML = `
+                                <div class="text-2xl text-red-400">¡Fallaste! Nivel ${turno}</div>
+                                <div class="text-xl">+${turno * 5} monedas</div>
+                            `;
+                            mascota.monedas += turno * 5;
+                            ganarXP(turno * 2);
+                            actualizarTodo();
+                            return;
+                        }
+                        
+                        if (secuenciaJugador.length === secuencia.length) {
+                            resultadoJuego.innerHTML = `<div class="text-2xl text-green-400">¡Correcto! Nivel ${turno}</div>`;
+                            turno++;
+                            secuenciaJugador = [];
+                            setTimeout(() => {
+                                generarSecuencia();
+                                reproducirSecuencia();
+                            }, 1000);
+                        }
+                    });
+                });
+            }
+
+            // Juego 4: Colores
+            function juegoColores() {
+                tituloJuego.textContent = '🎨 Juego de Colores';
+                const colores = [
+                    { nombre: 'Rojo', hex: '#ff4757' },
+                    { nombre: 'Verde', hex: '#2ed573' },
+                    { nombre: 'Azul', hex: '#1e90ff' },
+                    { nombre: 'Amarillo', hex: '#ffa502' },
+                    { nombre: 'Morado', hex: '#a55eea' },
+                    { nombre: 'Naranja', hex: '#ff6348' }
+                ];
+                let colorObjetivo = colores[Math.floor(Math.random() * colores.length)];
+                let intentos = 0;
+                let puntuacion = 0;
+                
+                contenidoJuego.innerHTML = `
+                    <div class="text-center">
+                        <h4 class="text-xl mb-4">Encuentra el color: ${colorObjetivo.nombre}</h4>
+                        <div class="grid grid-cols-3 gap-4 max-w-xs mx-auto">
+                            ${colores.map(c => `
+                                <button class="color-btn" data-hex="${c.hex}" data-nombre="${c.nombre}" style="background-color: ${c.hex};">
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                const botones = document.querySelectorAll('.color-btn');
+                botones.forEach(boton => {
+                    boton.addEventListener('click', () => {
+                        intentos++;
+                        if (boton.dataset.nombre === colorObjetivo.nombre) {
+                            puntuacion++;
+                            if (puntuacion >= 3) {
+                                const recompensa = 30;
+                                mascota.monedas += recompensa;
+                                ganarXP(15);
+                                resultadoJuego.innerHTML = `
+                                    <div class="text-2xl text-green-400">¡Perfecto! +${recompensa} monedas</div>
+                                    <div class="text-xl text-yellow-400">+15 XP</div>
+                                `;
+                                actualizarTodo();
+                            } else {
+                                colorObjetivo = colores[Math.floor(Math.random() * colores.length)];
+                                contenidoJuego.querySelector('h4').textContent = `Encuentra el color: ${colorObjetivo.nombre}`;
+                                resultadoJuego.innerHTML = `<div class="text-xl text-green-400">¡Bien! ${puntuacion}/3</div>`;
+                            }
+                        } else {
+                            resultadoJuego.innerHTML = `<div class="text-xl text-red-400">Incorrecto, intenta de nuevo</div>`;
+                        }
+                    });
+                });
+            }
+
+            // ============================================================
+            // SIMULACIÓN DE TIEMPO
+            // ============================================================
+            function iniciarSimulacion() {
+                if (mascota.intervaloTiempo) clearInterval(mascota.intervaloTiempo);
+                mascota.intervaloTiempo = setInterval(() => {
+                    if (!mascota.durmiendo) {
+                        mascota.felicidad = clamp(mascota.felicidad - 2);
+                        mascota.hambre = clamp(mascota.hambre + 3);
+                        mascota.energia = clamp(mascota.energia - 1);
+                        if (mascota.hambre >= 90) {
+                            mascota.felicidad = clamp(mascota.felicidad - 3);
+                        }
+                        actualizarTodo();
+                    }
+                }, 2000);
+            }
+
+            // ============================================================
+            // INICIALIZACIÓN Y EVENTOS
+            // ============================================================
+            function init() {
+                renderizarSelectorMascotas();
+                renderizarSelectorAccesorios();
+                
+                btnAlimentar.addEventListener('click', alimentar);
+                btnJugar.addEventListener('click', jugar);
+                btnDormir.addEventListener('click', dormir);
+                
+                // Menús desplegables
+                document.querySelectorAll('.menu-titulo').forEach(titulo => {
+                    titulo.addEventListener('click', () => {
+                        const menuId = titulo.dataset.menu;
+                        const menu = document.getElementById(menuId);
+                        titulo.classList.toggle('activo');
+                        menu.classList.toggle('activo');
+                    });
+                });
+                
+                // Botones de juegos
+                document.querySelectorAll('.game-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        iniciarJuego(btn.dataset.juego);
+                    });
+                });
+                
+                // Cerrar modal
+                btnCerrarJuego.addEventListener('click', () => {
+                    modalJuego.classList.add('hidden');
+                });
+                
+                // Click fuera del modal
+                modalJuego.addEventListener('click', (e) => {
+                    if (e.target === modalJuego) {
+                        modalJuego.classList.add('hidden');
+                    }
+                });
+                
+                // Nombre
+                inputNombre.addEventListener('input', (e) => {
+                    mascota.nombre = e.target.value.trim() || 'Sin nombre';
+                    nombreMascotaDisplay.textContent = mascota.nombre;
+                });
+                
+                mascota.nombre = inputNombre.value;
+                actualizarTodo();
+                iniciarSimulacion();
+            }
+
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CaféSync - Micro lotes de café de especialidad. Ediciones limitadas numeradas para verdaderos entusiastas." />
+  <title>CaféSync | Micro Lotes de Café de Especialidad</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'crema': '#F5F1E6',
+            'crema-dark': '#EDE6D6',
+            'tierra': '#C8B29A',
+            'tierra-dark': '#A6896A',
+            'cafe': '#3E2C23',
+            'cafe-light': '#5C4033',
+            'dorado': '#B88A5C',
+            'dorado-light': '#D4A574',
+            'oscuro': '#1E1512',
+            'oscuro-light': '#2A1F1B',
+          },
+          fontFamily: {
+            'title': ['Playfair Display', 'serif'],
+            'body': ['Inter', 'sans-serif'],
+            'mono': ['Space Mono', 'monospace'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 1s ease-in-out',
+            'fade-up': 'fadeUp 0.8s ease-out',
+            'slide-in': 'slideIn 0.6s ease-out',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+            'float': 'float 3s ease-in-out infinite',
+            'steam': 'steam 2s ease-in-out infinite',
+            'spin-slow': 'spin 20s linear infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideIn: {
+              '0%': { opacity: '0', transform: 'translateX(-30px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            steam: {
+              '0%, 100%': { transform: 'translateY(0) scale(1)' },
+              '50%': { transform: 'translateY(-20px) scale(1.1)' },
+            },
+          },
+          backgroundImage: {
+            'gradient-hero': 'linear-gradient(135deg, #1E1512 0%, #3E2C23 50%, #5C4033 100%)',
+            'gradient-gold': 'linear-gradient(135deg, #B88A5C 0%, #D4A574 50%, #B88A5C 100%)',
+          },
+        },
+      },
+    };
+  </script>
+  
+  <!-- Custom Styles -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .font-title {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-mono-custom {
+      font-family: 'Space Mono', monospace;
+    }
+    
+    /* Efectos hover personalizados */
+    .hover-scale {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hover-scale:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .hover-lift {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(184, 138, 92, 0.3);
+    }
+    
+    /* Animaciones de entrada */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Gradientes personalizados */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #B88A5C, #D4A574);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glassmorphism */
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Input styles */
+    .input-underline {
+      border-bottom: 2px solid #C8B29A;
+      transition: border-color 0.3s ease;
+    }
+    
+    .input-underline:focus {
+      border-bottom-color: #B88A5C;
+      outline: none;
+    }
+    
+    /* Scrollbar personalizado */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #F5F1E6;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #B88A5C;
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A6896A;
+    }
+  </style>
+</head>
+<body class="bg-crema text-cafe">
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div id="preloader" class="fixed inset-0 bg-oscuro z-[9999] flex flex-col items-center justify-center transition-all duration-700">
+    <div class="text-6xl mb-4 animate-steam">☕</div>
+    <p class="text-crema font-mono-custom tracking-widest animate-pulse">Preparando tu experiencia...</p>
+    <div class="mt-8 w-48 h-1 bg-cafe rounded-full overflow-hidden">
+      <div class="h-full bg-gradient-gold rounded-full animate-pulse" style="width: 70%"></div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2 text-crema">
+          <span class="text-3xl animate-spin-slow">☕</span>
+          <span class="font-title text-2xl font-bold">
+            Café<span class="text-dorado">Sync</span>
+          </span>
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#origenes" class="text-crema hover:text-dorado transition-colors duration-300 group">
+            Orígenes
+            <span class="block w-0 group-hover:w-full h-0.5 bg-dorado transition-all duration-300"></span>
+          </a>
+          <a href="#proceso" class="text-crema hover:text-dorado transition-colors duration-300 group">
+            Proceso
+            <span class="block w-0 group-hover:w-full h-0.5 bg-dorado transition-all duration-300"></span>
+          </a>
+          <a href="#lanzamiento" class="text-crema hover:text-dorado transition-colors duration-300 group">
+            Lanzamiento
+            <span class="block w-0 group-hover:w-full h-0.5 bg-dorado transition-all duration-300"></span>
+          </a>
+          <a href="#reserva" class="bg-gradient-gold text-oscuro px-6 py-3 rounded-full font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-300">
+            Reservar Ahora
+          </a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden text-crema text-2xl">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-oscuro-light backdrop-blur-lg mt-4">
+      <div class="px-4 py-6 space-y-4">
+        <a href="#origenes" class="block text-crema hover:text-dorado transition-colors">Orígenes</a>
+        <a href="#proceso" class="block text-crema hover:text-dorado transition-colors">Proceso</a>
+        <a href="#lanzamiento" class="block text-crema hover:text-dorado transition-colors">Lanzamiento</a>
+        <a href="#reserva" class="block bg-gradient-gold text-oscuro px-6 py-3 rounded-full text-center font-semibold">Reservar Ahora</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <header class="min-h-screen bg-gradient-hero relative flex items-center overflow-hidden">
+    <!-- Background Effects -->
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-br from-dorado/20 via-transparent to-transparent"></div>
+      <div class="absolute inset-0" style="background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+    </div>
+    
+    <!-- Floating Coffee Beans -->
+    <div class="absolute top-20 left-10 text-4xl opacity-20 animate-float">🌱</div>
+    <div class="absolute bottom-40 right-20 text-5xl opacity-20 animate-float" style="animation-delay: 1s">🫘</div>
+    <div class="absolute top-1/3 right-1/4 text-3xl opacity-10 animate-float" style="animation-delay: 2s">☕</div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+      <!-- Badge -->
+      <div class="inline-flex items-center space-x-2 glass-effect px-4 py-2 rounded-full mb-8 animate-fade-up">
+        <span class="w-2 h-2 bg-dorado rounded-full animate-pulse"></span>
+        <span class="text-dorado-light text-sm font-medium">Edición Limitada Nº 003</span>
+      </div>
+      
+      <!-- Title -->
+      <h1 class="font-title text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-crema leading-tight mb-6">
+        <span class="block animate-fade-up" style="animation-delay: 0.3s">El Ritual</span>
+        <span class="block text-gradient-gold font-bold italic animate-fade-up" style="animation-delay: 0.6s">Del Café</span>
+        <span class="block animate-fade-up" style="animation-delay: 0.9s">Perfecto</span>
+      </h1>
+      
+      <!-- Description -->
+      <p class="text-crema/80 text-lg sm:text-xl max-w-2xl mb-12 animate-fade-up" style="animation-delay: 1.2s">
+        Micro lotes seleccionados a mano, tostados con precisión quirúrgica
+        y reservados exclusivamente para quienes entienden que el café
+        es más que una bebida: es un momento sagrado.
+      </p>
+      
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-16 animate-fade-up" style="animation-delay: 1.5s">
+        <a href="#origenes" class="bg-gradient-gold text-oscuro px-8 py-4 rounded-full font-semibold text-center hover:shadow-2xl hover:scale-105 transition-all duration-300">
+          Explorar Colección
+          <i class="fas fa-arrow-down ml-2"></i>
+        </a>
+        <button class="border-2 border-crema/30 text-crema px-8 py-4 rounded-full font-semibold text-center hover:bg-crema/10 transition-all duration-300">
+          <span class="inline-flex items-center justify-center w-6 h-6 bg-crema text-oscuro rounded-full mr-2">
+            <i class="fas fa-play text-xs"></i>
+          </span>
+          Ver Historia
+        </button>
+      </div>
+      
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-8 max-w-lg animate-fade-up" style="animation-delay: 1.8s">
+        <div class="text-center">
+          <span class="font-mono-custom text-4xl text-dorado font-bold block">120</span>
+          <span class="text-crema/60 text-sm">Unidades</span>
+        </div>
+        <div class="text-center">
+          <span class="font-mono-custom text-4xl text-dorado font-bold block">3</span>
+          <span class="text-crema/60 text-sm">Orígenes</span>
+        </div>
+        <div class="text-center">
+          <span class="font-mono-custom text-4xl text-dorado font-bold block">94</span>
+          <span class="text-crema/60 text-sm">Puntos SCA</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center text-crema/60">
+      <div class="w-6 h-10 border-2 border-crema/30 rounded-full mx-auto mb-2">
+        <div class="w-1 h-3 bg-dorado rounded-full mx-auto mt-2 animate-bounce"></div>
+      </div>
+      <span class="text-xs">Scroll para descubrir</span>
+    </div>
+  </header>
+
+  <!-- ===================== ORIGINS SECTION ===================== -->
+  <section id="origenes" class="py-20 sm:py-32 bg-crema">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="text-dorado font-semibold tracking-widest uppercase text-sm">Origen Único</span>
+        <h2 class="font-title text-4xl sm:text-5xl lg:text-6xl text-cafe mt-4 mb-6">Explora Nuestros<br>Micro Lotes</h2>
+        <p class="text-cafe-light text-lg max-w-2xl mx-auto">
+          Cada lote cuenta una historia única, desde las montañas de Etiopía
+          hasta las laderas volcánicas de Colombia.
+        </p>
+      </div>
+      
+      <!-- Carousel -->
+      <div class="relative max-w-4xl mx-auto">
+        <div class="overflow-hidden rounded-3xl shadow-2xl">
+          <div id="carouselTrack" class="flex transition-transform duration-700 ease-in-out">
+            <!-- Card 1: Etiopía -->
+            <div class="min-w-full bg-white rounded-3xl overflow-hidden">
+              <div class="relative h-64 sm:h-80">
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e" alt="Café de Etiopía" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-oscuro/80 to-transparent"></div>
+                <span class="absolute top-4 right-4 font-mono-custom text-4xl text-white/30 font-bold">01</span>
+                <span class="absolute bottom-4 left-4 text-4xl">🇪🇹</span>
+              </div>
+              <div class="p-8 sm:p-10">
+                <h3 class="font-title text-3xl text-cafe mb-2">Yirgacheffe</h3>
+                <p class="text-dorado font-medium mb-6">Etiopía · África</p>
+                
+                <!-- Flavor Notes -->
+                <div class="grid grid-cols-2 gap-3 mb-8">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-amber-800"></span>
+                    <span class="text-sm text-cafe-light">Chocolate</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="text-sm text-cafe-light">Frutal</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    <span class="text-sm text-cafe-light">Floral</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-green-700"></span>
+                    <span class="text-sm text-cafe-light">Herbal</span>
+                  </div>
+                </div>
+                
+                <!-- Details -->
+                <div class="flex flex-wrap gap-3 mb-8">
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-mountain text-dorado"></i>
+                    <span>1,950 msnm</span>
+                  </span>
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-water text-dorado"></i>
+                    <span>Proceso Natural</span>
+                  </span>
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-star text-dorado"></i>
+                    <span>92 pts SCA</span>
+                  </span>
+                </div>
+                
+                <button class="w-full bg-cafe text-crema py-4 rounded-xl font-semibold hover:bg-dorado transition-colors duration-300">
+                  Seleccionar Lote
+                </button>
+              </div>
+            </div>
+            
+            <!-- Card 2: Colombia -->
+            <div class="min-w-full bg-white rounded-3xl overflow-hidden">
+              <div class="relative h-64 sm:h-80">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Café de Colombia" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-oscuro/80 to-transparent"></div>
+                <span class="absolute top-4 right-4 font-mono-custom text-4xl text-white/30 font-bold">02</span>
+                <span class="absolute bottom-4 left-4 text-4xl">🇨🇴</span>
+              </div>
+              <div class="p-8 sm:p-10">
+                <h3 class="font-title text-3xl text-cafe mb-2">Huila Especial</h3>
+                <p class="text-dorado font-medium mb-6">Colombia · Sudamérica</p>
+                
+                <!-- Flavor Notes -->
+                <div class="grid grid-cols-2 gap-3 mb-8">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-orange-700"></span>
+                    <span class="text-sm text-cafe-light">Caramelo</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-red-800"></span>
+                    <span class="text-sm text-cafe-light">Frutos Rojos</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-amber-700"></span>
+                    <span class="text-sm text-cafe-light">Nuez</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-yellow-600"></span>
+                    <span class="text-sm text-cafe-light">Miel</span>
+                  </div>
+                </div>
+                
+                <!-- Details -->
+                <div class="flex flex-wrap gap-3 mb-8">
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-mountain text-dorado"></i>
+                    <span>1,800 msnm</span>
+                  </span>
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-water text-dorado"></i>
+                    <span>Proceso Lavado</span>
+                  </span>
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-star text-dorado"></i>
+                    <span>89 pts SCA</span>
+                  </span>
+                </div>
+                
+                <button class="w-full bg-cafe text-crema py-4 rounded-xl font-semibold hover:bg-dorado transition-colors duration-300">
+                  Seleccionar Lote
+                </button>
+              </div>
+            </div>
+            
+            <!-- Card 3: Kenia -->
+            <div class="min-w-full bg-white rounded-3xl overflow-hidden">
+              <div class="relative h-64 sm:h-80">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Café de Kenia" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-oscuro/80 to-transparent"></div>
+                <span class="absolute top-4 right-4 font-mono-custom text-4xl text-white/30 font-bold">03</span>
+                <span class="absolute bottom-4 left-4 text-4xl">🇰🇪</span>
+              </div>
+              <div class="p-8 sm:p-10">
+                <h3 class="font-title text-3xl text-cafe mb-2">Nyeri AA</h3>
+                <p class="text-dorado font-medium mb-6">Kenia · África</p>
+                
+                <!-- Flavor Notes -->
+                <div class="grid grid-cols-2 gap-3 mb-8">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-purple-800"></span>
+                    <span class="text-sm text-cafe-light">Grosella</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                    <span class="text-sm text-cafe-light">Cítrico</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-amber-800"></span>
+                    <span class="text-sm text-cafe-light">Especias</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="w-3 h-3 rounded-full bg-green-600"></span>
+                    <span class="text-sm text-cafe-light">Tomate</span>
+                  </div>
+                </div>
+                
+                <!-- Details -->
+                <div class="flex flex-wrap gap-3 mb-8">
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-mountain text-dorado"></i>
+                    <span>1,700 msnm</span>
+                  </span>
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-water text-dorado"></i>
+                    <span>Doble Fermentación</span>
+                  </span>
+                  <span class="flex items-center space-x-2 bg-crema-dark px-4 py-2 rounded-full text-sm">
+                    <i class="fas fa-star text-dorado"></i>
+                    <span>94 pts SCA</span>
+                  </span>
+                </div>
+                
+                <button class="w-full bg-cafe text-crema py-4 rounded-xl font-semibold hover:bg-dorado transition-colors duration-300">
+                  Seleccionar Lote
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button id="prevBtn" class="absolute -left-4 sm:-left-6 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-xl hover:bg-dorado hover:text-white transition-all duration-300 flex items-center justify-center">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <button id="nextBtn" class="absolute -right-4 sm:-right-6 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-xl hover:bg-dorado hover:text-white transition-all duration-300 flex items-center justify-center">
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        
+        <!-- Dots -->
+        <div class="flex justify-center space-x-2 mt-8">
+          <button class="dot-btn w-3 h-3 rounded-full bg-tierra transition-all duration-300 hover:bg-dorado"></button>
+          <button class="dot-btn w-3 h-3 rounded-full bg-tierra transition-all duration-300 hover:bg-dorado"></button>
+          <button class="dot-btn w-3 h-3 rounded-full bg-tierra transition-all duration-300 hover:bg-dorado"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESO SECTION ===================== -->
+  <section id="proceso" class="py-20 sm:py-32 bg-cafe text-crema">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Info -->
+        <div>
+          <span class="text-dorado font-semibold tracking-widest uppercase text-sm">Nuestro Proceso</span>
+          <h2 class="font-title text-4xl sm:text-5xl lg:text-6xl text-crema mt-4 mb-6">Del Grano a<br>Tu Taza</h2>
+          <p class="text-crema/70 text-lg mb-8">
+            Cada paso es medido, cada decisión es intencional. Así garantizamos
+            una experiencia consistente en cada bolsa que sale de nuestro tostador.
+          </p>
+          <button class="border-2 border-dorado text-dorado px-8 py-4 rounded-full font-semibold hover:bg-dorado hover:text-oscuro transition-all duration-300">
+            Conoce Más
+            <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+        
+        <!-- Timeline -->
+        <div class="relative">
+          <div class="absolute left-8 top-0 bottom-0 w-px bg-dorado/30"></div>
+          
+          <div class="space-y-12">
+            <div class="flex items-start space-x-6 relative">
+              <div class="w-16 h-16 bg-dorado text-oscuro rounded-full flex items-center justify-center font-mono-custom font-bold text-xl flex-shrink-0 z-10">01</div>
+              <div>
+                <h4 class="font-title text-2xl mb-2">Selección</h4>
+                <p class="text-crema/60">Viajamos a origen y seleccionamos solo los mejores microlotes.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-6 relative">
+              <div class="w-16 h-16 bg-dorado text-oscuro rounded-full flex items-center justify-center font-mono-custom font-bold text-xl flex-shrink-0 z-10">02</div>
+              <div>
+                <h4 class="font-title text-2xl mb-2">Tueste</h4>
+                <p class="text-crema/60">Perfiles de tueste desarrollados para resaltar notas únicas.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-6 relative">
+              <div class="w-16 h-16 bg-dorado text-oscuro rounded-full flex items-center justify-center font-mono-custom font-bold text-xl flex-shrink-0 z-10">03</div>
+              <div>
+                <h4 class="font-title text-2xl mb-2">Reposo</h4>
+                <p class="text-crema/60">Dejamos reposar el café 7 días para estabilizar sabores.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-6 relative">
+              <div class="w-16 h-16 bg-dorado text-oscuro rounded-full flex items-center justify-center font-mono-custom font-bold text-xl flex-shrink-0 z-10">04</div>
+              <div>
+                <h4 class="font-title text-2xl mb-2">Envasado</h4>
+                <p class="text-crema/60">Envasado al vacío con válvula de desgasificación.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COUNTDOWN SECTION ===================== -->
+  <section id="lanzamiento" class="py-20 sm:py-32 bg-crema">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Info -->
+        <div>
+          <span class="text-dorado font-semibold tracking-widest uppercase text-sm">Próximo Lanzamiento</span>
+          <h2 class="font-title text-4xl sm:text-5xl lg:text-6xl text-cafe mt-4 mb-6">Lote Nº 003<br>"Amanecer Andino"</h2>
+          <p class="text-cafe-light text-lg mb-8">
+            Una colaboración especial con productores de Huila, Colombia.
+            Solo 120 unidades numeradas a mano.
+          </p>
+          
+          <!-- Progress -->
+          <div class="mb-2">
+            <div class="flex justify-between text-sm mb-2">
+              <span class="text-dorado font-semibold">87% Reservado</span>
+              <span class="text-cafe-light">16 unidades restantes</span>
+            </div>
+            <div class="h-2 bg-tierra rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-gold rounded-full" style="width: 87%"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Timer -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl shadow-xl p-6 text-center hover-scale">
+            <span id="dias" class="font-mono-custom text-4xl sm:text-5xl text-dorado font-bold block mb-2">00</span>
+            <span class="text-cafe-light text-sm uppercase tracking-wider">Días</span>
+          </div>
+          <div class="bg-white rounded-2xl shadow-xl p-6 text-center hover-scale">
+            <span id="horas" class="font-mono-custom text-4xl sm:text-5xl text-dorado font-bold block mb-2">00</span>
+            <span class="text-cafe-light text-sm uppercase tracking-wider">Horas</span>
+          </div>
+          <div class="bg-white rounded-2xl shadow-xl p-6 text-center hover-scale">
+            <span id="minutos" class="font-mono-custom text-4xl sm:text-5xl text-dorado font-bold block mb-2">00</span>
+            <span class="text-cafe-light text-sm uppercase tracking-wider">Min</span>
+          </div>
+          <div class="bg-white rounded-2xl shadow-xl p-6 text-center hover-scale">
+            <span id="segundos" class="font-mono-custom text-4xl sm:text-5xl text-dorado font-bold block mb-2">00</span>
+            <span class="text-cafe-light text-sm uppercase tracking-wider">Seg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESERVA SECTION ===================== -->
+  <section id="reserva" class="py-20 sm:py-32 bg-oscuro text-crema">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Info -->
+        <div>
+          <span class="text-dorado font-semibold tracking-widest uppercase text-sm">Acceso Anticipado</span>
+          <h2 class="font-title text-4xl sm:text-5xl lg:text-6xl text-crema mt-4 mb-6">Únete a la<br>Lista VIP</h2>
+          <p class="text-crema/70 text-lg mb-8">
+            Los miembros de nuestra lista obtienen acceso 24 horas antes del
+            lanzamiento público y envío prioritario.
+          </p>
+          
+          <ul class="space-y-4">
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check-circle text-dorado text-xl"></i>
+              <span class="text-crema/80">Acceso 24h antes</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check-circle text-dorado text-xl"></i>
+              <span class="text-crema/80">Precio especial de lanzamiento</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check-circle text-dorado text-xl"></i>
+              <span class="text-crema/80">Número de lote garantizado</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-check-circle text-dorado text-xl"></i>
+              <span class="text-crema/80">Invitación a catas virtuales</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Form -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl">
+          <form id="formReserva" class="space-y-6">
+            <div>
+              <label for="nombre" class="block text-cafe font-medium mb-2">Nombre completo</label>
+              <input type="text" id="nombre" required 
+                     class="w-full px-4 py-3 border-b-2 border-tierra input-underline bg-transparent text-cafe text-lg"
+                     placeholder="Ej: Juan Pérez">
+            </div>
+            
+            <div>
+              <label for="email" class="block text-cafe font-medium mb-2">Correo electrónico</label>
+              <input type="email" id="email" required 
+                     class="w-full px-4 py-3 border-b-2 border-tierra input-underline bg-transparent text-cafe text-lg"
+                     placeholder="Ej: ejemplo@gmail.com">
+            </div>
+            
+            <div>
+              <label for="origen" class="block text-cafe font-medium mb-2">Origen preferido</label>
+              <select id="origen" 
+                      class="w-full px-4 py-3 border-b-2 border-tierra input-underline bg-transparent text-cafe text-lg">
+                <option value="etiopia">Etiopía - Yirgacheffe</option>
+                <option value="colombia">Colombia - Huila</option>
+                <option value="kenia">Kenia - Nyeri</option>
+                <option value="sorpresa">Sorpresa del tostador</option>
+              </select>
+            </div>
+            
+            <button type="submit" 
+                    class="w-full bg-gradient-gold text-oscuro py-4 rounded-xl font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 relative overflow-hidden group">
+              <span class="submit-text relative z-10">Reservar Mi Lote</span>
+              <span class="submit-loader absolute inset-0 flex items-center justify-center hidden">
+                <div class="w-6 h-6 border-3 border-oscuro border-t-transparent rounded-full animate-spin"></div>
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER CON CONTACTOS FICTICIOS ===================== -->
+  <footer class="bg-oscuro-light text-crema pt-16">
+    <!-- Newsletter -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-gradient-hero rounded-3xl p-8 sm:p-12 text-center">
+        <h3 class="font-title text-3xl sm:text-4xl text-crema mb-4">¿Quieres recibir catas exclusivas?</h3>
+        <p class="text-crema/70 mb-8">Suscríbete a nuestro newsletter mensual</p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <input type="email" placeholder="Ej: ejemplo@gmail.com" 
+                 class="flex-1 px-6 py-3 bg-transparent border-2 border-crema/30 rounded-full text-crema placeholder-crema/50 focus:border-dorado focus:outline-none transition-colors">
+          <button class="bg-gradient-gold text-oscuro px-8 py-3 rounded-full font-semibold hover:shadow-2xl transition-all duration-300">
+            Suscribirme
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Main Footer -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center space-x-2 mb-4">
+            <span class="text-3xl">☕</span>
+            <h4 class="font-title text-2xl">Café<span class="text-dorado">Sync</span></h4>
+          </div>
+          <p class="text-crema/60 mb-6 max-w-md">
+            Micro lotes de café de especialidad, tostados con intención y numerados a mano.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-crema/10 rounded-full flex items-center justify-center hover:bg-dorado hover:scale-110 transition-all duration-300">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-crema/10 rounded-full flex items-center justify-center hover:bg-dorado hover:scale-110 transition-all duration-300">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-crema/10 rounded-full flex items-center justify-center hover:bg-dorado hover:scale-110 transition-all duration-300">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-crema/10 rounded-full flex items-center justify-center hover:bg-dorado hover:scale-110 transition-all duration-300">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Links -->
+        <div>
+          <h5 class="text-dorado font-semibold mb-4">Explorar</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-crema/60 hover:text-dorado transition-colors duration-300">Nuestra Historia</a></li>
+            <li><a href="#origenes" class="text-crema/60 hover:text-dorado transition-colors duration-300">Orígenes</a></li>
+            <li><a href="#proceso" class="text-crema/60 hover:text-dorado transition-colors duration-300">Proceso de Tueste</a></li>
+            <li><a href="#" class="text-crema/60 hover:text-dorado transition-colors duration-300">Guía de Preparación</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contacto con datos ficticios actualizados -->
+        <div>
+          <h5 class="text-dorado font-semibold mb-4">Contacto</h5>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <i class="fas fa-map-marker-alt text-dorado mt-1"></i>
+              <div>
+                <span class="text-crema/60 block">Av. 4 de Mayo, Centro</span>
+                <span class="text-crema/60 block">Porlamar, Isla de Margarita</span>
+                <span class="text-crema/60 block">Estado Nueva Esparta, Venezuela</span>
+              </div>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-phone text-dorado"></i>
+              <a href="tel:+58000000000" class="text-crema/60 hover:text-dorado transition-colors duration-300">
+                +58 000-000-0000
+              </a>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-envelope text-dorado"></i>
+              <a href="mailto:ejemplo@gmail.com" class="text-crema/60 hover:text-dorado transition-colors duration-300">
+                ejemplo@gmail.com
+              </a>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i class="fas fa-clock text-dorado"></i>
+              <span class="text-crema/60">Lun - Sáb: 8:00 AM - 7:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom -->
+    <div class="border-t border-crema/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+        <p class="text-crema/50 text-sm">© 2025 CaféSync - Proyecto Demo. Todos los derechos reservados.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-crema/50 text-sm hover:text-dorado transition-colors">Privacidad</a>
+          <a href="#" class="text-crema/50 text-sm hover:text-dorado transition-colors">Términos</a>
+          <a href="#" class="text-crema/50 text-sm hover:text-dorado transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-8 right-8 bg-green-600 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-500 flex items-center space-x-3 z-50">
+    <i class="fas fa-check-circle text-2xl"></i>
+    <span>¡Estás en la lista! Te contactaremos pronto.</span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ============ PRELOADER ============
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+      }, 1500);
+    });
+
+    // ============ NAVBAR SCROLL ============
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-oscuro-light', 'backdrop-blur-lg', 'shadow-xl', 'py-4');
+        navbar.classList.remove('py-6');
+      } else {
+        navbar.classList.remove('bg-oscuro-light', 'backdrop-blur-lg', 'shadow-xl', 'py-4');
+        navbar.classList.add('py-6');
+      }
+    });
+
+    // ============ MOBILE MENU ============
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = mobileMenuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      }
+    });
+
+    // Cerrar menú al hacer click en un link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    // ============ CAROUSEL ============
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotBtns = document.querySelectorAll('.dot-btn');
+    let currentIndex = 0;
+    const totalCards = 3;
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      
+      // Actualizar dots
+      dotBtns.forEach((dot, index) => {
+        if (index === currentIndex) {
+          dot.classList.add('bg-dorado', 'w-8');
+          dot.classList.remove('bg-tierra', 'w-3');
+        } else {
+          dot.classList.remove('bg-dorado', 'w-8');
+          dot.classList.add('bg-tierra', 'w-3');
+        }
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+      updateCarousel();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % totalCards;
+      updateCarousel();
+    });
+
+    dotBtns.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentIndex = index;
+        updateCarousel();
+      });
+    });
+
+    // Auto-play
+    let autoplayInterval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalCards;
+      updateCarousel();
+    }, 5000);
+
+    // Pausar en hover
+    track.addEventListener('mouseenter', () => clearInterval(autoplayInterval));
+    track.addEventListener('mouseleave', () => {
+      autoplayInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % totalCards;
+        updateCarousel();
+      }, 5000);
+    });
+
+    // Inicializar carousel
+    updateCarousel();
+
+    // ============ COUNTDOWN TIMER ============
+    const launchDate = new Date('2026-06-15T09:00:00').getTime();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+      
+      if (distance < 0) {
+        clearInterval(timerInterval);
+        document.getElementById('dias').textContent = '00';
+        document.getElementById('horas').textContent = '00';
+        document.getElementById('minutos').textContent = '00';
+        document.getElementById('segundos').textContent = '00';
+        return;
+      }
+      
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      document.getElementById('dias').textContent = String(days).padStart(2, '0');
+      document.getElementById('horas').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutos').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('segundos').textContent = String(seconds).padStart(2, '0');
+      
+      // Animación de escala en segundos
+      const segundosEl = document.getElementById('segundos');
+      segundosEl.style.transform = 'scale(1.2)';
+      setTimeout(() => {
+        segundosEl.style.transform = 'scale(1)';
+      }, 100);
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // ============ FORMULARIO DE RESERVA ============
+    const formReserva = document.getElementById('formReserva');
+    const toast = document.getElementById('toast');
+
+    formReserva.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Validación
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      
+      if (!nombre) {
+        showToast('⚠️ Por favor ingresa tu nombre', 'error');
+        return;
+      }
+      
+      if (!isValidEmail(email)) {
+        showToast('⚠️ Por favor ingresa un email válido', 'error');
+        return;
+      }
+      
+      // Mostrar loading
+      const submitBtn = formReserva.querySelector('button[type="submit"]');
+      const submitText = submitBtn.querySelector('.submit-text');
+      const submitLoader = submitBtn.querySelector('.submit-loader');
+      
+      submitText.classList.add('hidden');
+      submitLoader.classList.remove('hidden');
+      submitBtn.disabled = true;
+      
+      // Simular envío
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Éxito
+      submitText.classList.remove('hidden');
+      submitLoader.classList.add('hidden');
+      submitBtn.disabled = false;
+      
+      showToast('✅ ¡Estás en la lista VIP! Te contactaremos antes del lanzamiento.', 'success');
+      
+      // Resetear formulario
+      formReserva.reset();
+    });
+
+    function isValidEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+
+    function showToast(message, type = 'success') {
+      const toastIcon = toast.querySelector('i');
+      
+      if (type === 'success') {
+        toast.style.backgroundColor = '#4CAF50';
+        toastIcon.className = 'fas fa-check-circle text-2xl';
+      } else {
+        toast.style.backgroundColor = '#f44336';
+        toastIcon.className = 'fas fa-exclamation-triangle text-2xl';
+      }
+      
+      toast.querySelector('span').textContent = message;
+      
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 4000);
+    }
+
+    // ============ ANIMACIONES AL SCROLL ============
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Aplicar animación a elementos
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ============ SMOOTH SCROLL ============
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

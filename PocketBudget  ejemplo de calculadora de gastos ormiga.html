@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>PocketBudget Pro · Calculadora de Gastos Hormiga</title>
+
+    <!-- Tailwind CSS + Fuentes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Librería para exportar a Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'emerald-finance': {
+                            50: '#f0fdf6',
+                            100: '#dcfce9',
+                            200: '#bbf7d2',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                    },
+                    boxShadow: {
+                        'card': '0 20px 40px -12px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.03)',
+                        'card-hover': '0 25px 50px -12px rgba(0, 0, 0, 0.15)',
+                        'glow-emerald': '0 0 30px rgba(34, 197, 94, 0.3)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sliders personalizados */
+        input[type="range"].custom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            outline: none;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #16a34a;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            border-color: #15803d;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.5);
+        }
+        input[type="range"].custom-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #16a34a;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+        }
+
+        /* Animaciones para números */
+        .number-pop {
+            animation: numberPop 0.3s ease;
+        }
+        @keyframes numberPop {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Hover effects para tarjetas */
+        .stat-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Tabla con scroll horizontal en móvil */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        /* Badge animado */
+        .badge-pulse {
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 font-sans text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-800">
+
+<!-- HEADER MEJORADO -->
+<header class="w-full bg-white/90 backdrop-blur-xl border-b border-slate-200/70 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl w-10 h-10 flex items-center justify-center shadow-lg shadow-emerald-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4M12 4v16m4-12l3.5 3.5M8 16l-3.5-3.5" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">Pocket<span class="text-emerald-600">Budget</span> <span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-sans font-semibold align-middle">PRO</span></span>
+                    <p class="text-xs text-slate-500 hidden sm:block">Calculadora inteligente de gastos hormiga</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg px-4 py-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Actualización en vivo</span>
+                </div>
+                <button id="export-excel" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Exportar Excel
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    
+    <!-- HERO SECTION -->
+    <section class="text-center mb-10 sm:mb-14 max-w-4xl mx-auto animate-slide-up">
+        <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm badge-pulse">
+            <span>⚡</span> Análisis financiero personal
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+            Descubre el <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">impacto real</span> de tus hábitos diarios
+        </h1>
+        <p class="mt-5 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Visualiza, analiza y exporta el costo de esos pequeños gastos que parecen invisibles pero impactan tu futuro financiero.
+        </p>
+    </section>
+
+    <!-- GRID PRINCIPAL -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        
+        <!-- PANEL DE CONTROL -->
+        <section class="lg:col-span-5 xl:col-span-4 space-y-6">
+            <!-- Sliders -->
+            <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-6 sm:p-7 transition-shadow duration-300 hover:shadow-card-hover">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-display text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white rounded-lg w-8 h-8 flex items-center justify-center text-sm">1</span>
+                        Configura tus gastos
+                    </h2>
+                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 rounded-lg px-3 py-1.5">$ MXN / día</span>
+                </div>
+                
+                <div id="slider-container" class="space-y-6">
+                    <!-- Sliders generados por JS -->
+                </div>
+            </div>
+
+            <!-- Añadir gasto personalizado -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 shadow-xl text-white">
+                <h3 class="font-display text-lg font-bold mb-4 flex items-center gap-2">
+                    <span>➕</span> Añadir gasto personalizado
+                </h3>
+                <div class="space-y-3">
+                    <input id="custom-gasto-nombre" type="text" placeholder="Ej: Suscripción gaming" 
+                           class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-4 py-2.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                    <div class="flex gap-2">
+                        <input id="custom-gasto-monto" type="number" placeholder="Monto $/día" min="0" step="1"
+                               class="flex-1 bg-slate-700/50 border border-slate-600 rounded-lg px-4 py-2.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                        <button id="add-custom-gasto" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-glow-emerald">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD Y ESTADÍSTICAS -->
+        <section class="lg:col-span-7 xl:col-span-8 space-y-6">
+            
+            <!-- Tarjetas principales -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="stat-card bg-white rounded-2xl shadow-card border border-slate-100 p-4 sm:p-5">
+                    <div class="flex items-center gap-2 text-slate-500 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="text-xs font-bold uppercase">Mensual</span>
+                    </div>
+                    <div id="total-1-month" class="font-display text-xl sm:text-2xl font-bold text-slate-800">$ 0</div>
+                </div>
+                
+                <div class="stat-card bg-white rounded-2xl shadow-card border border-slate-100 p-4 sm:p-5">
+                    <div class="flex items-center gap-2 text-slate-500 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="text-xs font-bold uppercase">1 Año</span>
+                    </div>
+                    <div id="total-1-year" class="font-display text-xl sm:text-2xl font-bold text-emerald-700">$ 0</div>
+                </div>
+                
+                <div class="stat-card bg-white rounded-2xl shadow-card border border-slate-100 p-4 sm:p-5">
+                    <div class="flex items-center gap-2 text-slate-500 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                        <span class="text-xs font-bold uppercase">5 Años</span>
+                    </div>
+                    <div id="total-5-year" class="font-display text-xl sm:text-2xl font-bold text-teal-700">$ 0</div>
+                </div>
+                
+                <div class="stat-card bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl shadow-lg p-4 sm:p-5 text-white">
+                    <div class="flex items-center gap-2 text-emerald-100 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                        <span class="text-xs font-bold uppercase">10 Años</span>
+                    </div>
+                    <div id="total-10-year" class="font-display text-2xl sm:text-3xl font-bold">$ 0</div>
+                </div>
+            </div>
+
+            <!-- Tabla de gastos -->
+            <div class="bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                    <h3 class="font-display font-bold text-slate-800 flex items-center gap-2">
+                        <span>📊</span> Detalle de gastos
+                    </h3>
+                    <span id="total-gastos-count" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">0 gastos</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-600">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold">Gasto</th>
+                                <th class="px-4 py-3 text-right font-semibold">$/Día</th>
+                                <th class="px-4 py-3 text-right font-semibold">$/Mes</th>
+                                <th class="px-4 py-3 text-right font-semibold">$/Año</th>
+                                <th class="px-4 py-3 text-center font-semibold">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-gastos-body" class="divide-y divide-slate-100">
+                            <!-- Generado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Estadísticas adicionales -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border border-amber-200 p-5 stat-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl">🎯</span>
+                        <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full">Top 1</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mt-3">Gasto más alto</h4>
+                    <p id="top-gasto" class="text-sm text-slate-600 mt-1">-</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl border border-blue-200 p-5 stat-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl">📈</span>
+                        <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-1 rounded-full">Promedio</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mt-3">Gasto promedio diario</h4>
+                    <p id="promedio-gasto" class="text-sm text-slate-600 mt-1">-</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-200 p-5 stat-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl">💡</span>
+                        <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2 py-1 rounded-full">Dato</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 mt-3">Equivalente a</h4>
+                    <p id="equivalente-gasto" class="text-sm text-slate-600 mt-1">-</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CTA FINAL -->
+    <section class="mt-10 sm:mt-14 mb-8">
+        <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-2xl p-8 sm:p-12 text-white">
+            <div class="absolute top-0 right-0 w-72 h-72 bg-emerald-500/20 rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-56 h-56 bg-teal-500/20 rounded-full filter blur-2xl"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div class="max-w-xl">
+                    <span class="inline-block bg-emerald-400/20 text-emerald-200 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase mb-4">🚀 Tu futuro financiero</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight">
+                        Cada peso cuenta. Empieza a optimizar hoy.
+                    </h2>
+                    <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                        Descarga tu reporte completo en Excel y compártelo con tu asesor financiero.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                    <button id="download-report" class="group relative inline-flex items-center justify-center gap-2 bg-white text-slate-900 font-semibold px-8 py-4 rounded-xl shadow-lg hover:bg-slate-100 transition-all duration-300 text-sm sm:text-base">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Descargar Excel
+                    </button>
+                    <button id="reset-values" class="inline-flex items-center justify-center px-6 py-4 rounded-xl border border-white/30 text-white/90 font-medium hover:bg-white/10 transition-all text-sm sm:text-base">
+                        Restablecer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+(function() {
+    // ==================== DATOS INICIALES ====================
+    let gastos = [
+        { id: 'cafe', nombre: '☕ Café diario', montoDia: 45, emoji: '☕', color: '#a16207' },
+        { id: 'snacks', nombre: '🍫 Snacks', montoDia: 25, emoji: '🍫', color: '#dc2626' },
+        { id: 'comidas', nombre: '🍔 Comidas fuera', montoDia: 80, emoji: '🍔', color: '#ea580c' },
+        { id: 'suscripcion', nombre: '📺 Suscripciones', montoDia: 120, emoji: '📺', color: '#7c3aed' },
+        { id: 'transporte', nombre: '🚕 Transporte', montoDia: 60, emoji: '🚕', color: '#0891b2' },
+    ];
+    
+    let contadorId = gastos.length;
+
+    // ==================== REFERENCIAS DOM ====================
+    const sliderContainer = document.getElementById('slider-container');
+    const tablaBody = document.getElementById('tabla-gastos-body');
+    const total1Month = document.getElementById('total-1-month');
+    const total1Year = document.getElementById('total-1-year');
+    const total5Year = document.getElementById('total-5-year');
+    const total10Year = document.getElementById('total-10-year');
+    const totalGastosCount = document.getElementById('total-gastos-count');
+    const topGasto = document.getElementById('top-gasto');
+    const promedioGasto = document.getElementById('promedio-gasto');
+    const equivalenteGasto = document.getElementById('equivalente-gasto');
+    
+    // ==================== UTILIDADES ====================
+    function formatearPesos(valor) {
+        return new Intl.NumberFormat('es-MX', {
+            style: 'currency',
+            currency: 'MXN',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+        }).format(valor);
+    }
+
+    function formatearPesosDecimal(valor) {
+        return new Intl.NumberFormat('es-MX', {
+            style: 'currency',
+            currency: 'MXN',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(valor);
+    }
+
+    function calcularTotales() {
+        const totalDia = gastos.reduce((acc, g) => acc + g.montoDia, 0);
+        return {
+            totalDia,
+            totalMes: totalDia * 30.42,
+            totalAno: totalDia * 365,
+            total5Anos: totalDia * 365 * 5,
+            total10Anos: totalDia * 365 * 10,
+        };
+    }
+
+    // ==================== RENDERIZAR SLIDERS ====================
+    function renderizarSliders() {
+        sliderContainer.innerHTML = '';
+        
+        gastos.forEach(gasto => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'space-y-2';
+            
+            const header = document.createElement('div');
+            header.className = 'flex items-center justify-between';
+            header.innerHTML = `
+                <label class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                    ${gasto.nombre}
+                </label>
+                <span class="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg tabular-nums">
+                    ${formatearPesos(gasto.montoDia)}
+                </span>
+            `;
+            
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.min = 0;
+            slider.max = 300;
+            slider.step = 5;
+            slider.value = gasto.montoDia;
+            slider.className = 'custom-slider w-full';
+            slider.addEventListener('input', (e) => {
+                gasto.montoDia = Number(e.target.value);
+                actualizarTodo();
+            });
+            
+            wrapper.appendChild(header);
+            wrapper.appendChild(slider);
+            sliderContainer.appendChild(wrapper);
+        });
+    }
+
+    // ==================== RENDERIZAR TABLA ====================
+    function renderizarTabla() {
+        tablaBody.innerHTML = '';
+        
+        gastos.forEach(gasto => {
+            const fila = document.createElement('tr');
+            fila.className = 'hover:bg-slate-50 transition-colors';
+            
+            const mes = gasto.montoDia * 30.42;
+            const ano = gasto.montoDia * 365;
+            
+            fila.innerHTML = `
+                <td class="px-4 py-3">
+                    <span class="font-medium text-slate-700">${gasto.nombre}</span>
+                </td>
+                <td class="px-4 py-3 text-right tabular-nums text-slate-600">
+                    ${formatearPesos(gasto.montoDia)}
+                </td>
+                <td class="px-4 py-3 text-right tabular-nums text-slate-600">
+                    ${formatearPesos(mes)}
+                </td>
+                <td class="px-4 py-3 text-right tabular-nums text-slate-600">
+                    ${formatearPesos(ano)}
+                </td>
+                <td class="px-4 py-3 text-center">
+                    <button onclick="eliminarGasto('${gasto.id}')" 
+                            class="text-slate-400 hover:text-red-500 transition-colors p-1 rounded-lg hover:bg-red-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </td>
+            `;
+            
+            tablaBody.appendChild(fila);
+        });
+        
+        totalGastosCount.textContent = `${gastos.length} gastos`;
+    }
+
+    // ==================== ACTUALIZAR ESTADÍSTICAS ====================
+    function actualizarEstadisticas(totales) {
+        // Actualizar tarjetas principales con animación
+        actualizarConAnimacion(total1Month, formatearPesos(totales.totalMes));
+        actualizarConAnimacion(total1Year, formatearPesos(totales.totalAno));
+        actualizarConAnimacion(total5Year, formatearPesos(totales.total5Anos));
+        actualizarConAnimacion(total10Year, formatearPesos(totales.total10Anos));
+        
+        // Gasto más alto
+        if (gastos.length > 0) {
+            const mayor = [...gastos].sort((a, b) => b.montoDia - a.montoDia)[0];
+            topGasto.textContent = `${mayor.nombre} · ${formatearPesos(mayor.montoDia)}/día`;
+        } else {
+            topGasto.textContent = 'Sin gastos';
+        }
+        
+        // Promedio
+        if (gastos.length > 0) {
+            const promedio = totales.totalDia / gastos.length;
+            promedioGasto.textContent = `${formatearPesosDecimal(promedio)}/día`;
+        } else {
+            promedioGasto.textContent = 'Sin datos';
+        }
+        
+        // Equivalente (ejemplo: ¿cuántos cafés podrías comprar?)
+        if (totales.totalAno > 0) {
+            const equivalencias = [
+                { nombre: 'cafés de $45', valor: Math.round(totales.totalAno / 45) },
+                { nombre: 'libros de $300', valor: Math.round(totales.totalAno / 300) },
+                { nombre: 'comidas de $150', valor: Math.round(totales.totalAno / 150) },
+            ];
+            const mejorEquivalencia = equivalencias.find(e => e.valor > 0) || equivalencias[0];
+            equivalenteGasto.textContent = `${mejorEquivalencia.valor.toLocaleString()} ${mejorEquivalencia.nombre} al año`;
+        } else {
+            equivalenteGasto.textContent = 'Sin datos';
+        }
+    }
+
+    function actualizarConAnimacion(elemento, texto) {
+        if (elemento.textContent !== texto) {
+            elemento.classList.add('number-pop');
+            elemento.textContent = texto;
+            setTimeout(() => elemento.classList.remove('number-pop'), 300);
+        }
+    }
+
+    // ==================== FUNCIONES GLOBALES ====================
+    window.eliminarGasto = function(id) {
+        gastos = gastos.filter(g => g.id !== id);
+        actualizarTodo();
+    };
+
+    function actualizarTodo() {
+        renderizarSliders();
+        renderizarTabla();
+        const totales = calcularTotales();
+        actualizarEstadisticas(totales);
+    }
+
+    // ==================== AÑADIR GASTO PERSONALIZADO ====================
+    document.getElementById('add-custom-gasto').addEventListener('click', () => {
+        const nombreInput = document.getElementById('custom-gasto-nombre');
+        const montoInput = document.getElementById('custom-gasto-monto');
+        
+        const nombre = nombreInput.value.trim();
+        const monto = Number(montoInput.value);
+        
+        if (nombre && monto >= 0) {
+            contadorId++;
+            gastos.push({
+                id: `custom-${contadorId}`,
+                nombre: `✨ ${nombre}`,
+                montoDia: monto,
+                emoji: '✨',
+                color: '#6366f1'
+            });
+            
+            nombreInput.value = '';
+            montoInput.value = '';
+            actualizarTodo();
+        } else {
+            alert('Por favor ingresa un nombre y un monto válido');
+        }
+    });
+
+    // ==================== EXPORTAR A EXCEL ====================
+    function exportarExcel() {
+        const totales = calcularTotales();
+        
+        const datosExcel = gastos.map(g => ({
+            'Gasto': g.nombre.replace(/[^\w\s]/g, '').trim(),
+            'Costo Diario ($)': g.montoDia,
+            'Costo Mensual ($)': g.montoDia * 30.42,
+            'Costo Anual ($)': g.montoDia * 365,
+            'Costo 5 Años ($)': g.montoDia * 365 * 5,
+            'Costo 10 Años ($)': g.montoDia * 365 * 10,
+        }));
+        
+        // Añadir fila de totales
+        datosExcel.push({
+            'Gasto': 'TOTAL',
+            'Costo Diario ($)': totales.totalDia,
+            'Costo Mensual ($)': totales.totalMes,
+            'Costo Anual ($)': totales.totalAno,
+            'Costo 5 Años ($)': totales.total5Anos,
+            'Costo 10 Años ($)': totales.total10Anos,
+        });
+        
+        const ws = XLSX.utils.json_to_sheet(datosExcel);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Gastos Hormiga');
+        
+        // Ajustar ancho de columnas
+        ws['!cols'] = [
+            { wch: 25 },
+            { wch: 15 },
+            { wch: 18 },
+            { wch: 18 },
+            { wch: 18 },
+            { wch: 18 },
+        ];
+        
+        XLSX.writeFile(wb, `PocketBudget_Reporte_${new Date().toISOString().split('T')[0]}.xlsx`);
+    }
+
+    document.getElementById('export-excel').addEventListener('click', exportarExcel);
+    document.getElementById('download-report').addEventListener('click', exportarExcel);
+
+    // ==================== RESET ====================
+    document.getElementById('reset-values').addEventListener('click', () => {
+        gastos = [
+            { id: 'cafe', nombre: '☕ Café diario', montoDia: 45, emoji: '☕', color: '#a16207' },
+            { id: 'snacks', nombre: '🍫 Snacks', montoDia: 25, emoji: '🍫', color: '#dc2626' },
+            { id: 'comidas', nombre: '🍔 Comidas fuera', montoDia: 80, emoji: '🍔', color: '#ea580c' },
+            { id: 'suscripcion', nombre: '📺 Suscripciones', montoDia: 120, emoji: '📺', color: '#7c3aed' },
+            { id: 'transporte', nombre: '🚕 Transporte', montoDia: 60, emoji: '🚕', color: '#0891b2' },
+        ];
+        contadorId = gastos.length;
+        actualizarTodo();
+    });
+
+    // ==================== INICIALIZAR ====================
+    actualizarTodo();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Televisa Hub | Programación y Entretenimiento en Vivo</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'televisa': {
+                            'red': '#E50914',
+                            'darkred': '#B80000',
+                            'gold': '#F5C518',
+                            'blue': '#00A3E0',
+                            'orange': '#FF6B00',
+                            'purple': '#8B5CF6',
+                            'green': '#10B981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #E50914 #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .dark ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E50914;
+            border-radius: 4px;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px solid #E50914;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .glass-effect {
+            background: rgba(30, 30, 46, 0.95);
+            border-bottom: 2px solid #E50914;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.3);
+        }
+        
+        .televisa-gradient {
+            background: linear-gradient(135deg, #E50914 0%, #F5C518 100%);
+        }
+        
+        .televisa-gradient-full {
+            background: linear-gradient(135deg, #E50914 0%, #FF6B00 50%, #F5C518 100%);
+        }
+        
+        .active-tab {
+            background: linear-gradient(135deg, #E50914 0%, #B80000 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+        }
+        
+        .inactive-tab {
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .dark .inactive-tab {
+            background: #374151;
+            color: #d1d5db;
+            border: 2px solid #4b5563;
+        }
+        
+        .program-img {
+            transition: transform 0.3s ease;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .card-hover:hover .program-img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white font-sans antialiased">
+    
+    <!-- ==================== NAVBAR PROFESIONAL ==================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative">
+                        <div class="w-14 h-14 televisa-gradient-full rounded-2xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white dark:border-gray-800 animate-pulse"></span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold leading-none">
+                            <span class="text-gray-900 dark:text-white">TELEVISA</span>
+                            <span class="text-televisa-red">HUB</span>
+                        </h1>
+                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1 font-medium">Tu Portal de Entretenimiento</p>
+                    </div>
+                </a>
+                
+                <!-- Navegación Desktop -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-televisa-red dark:hover:text-televisa-gold transition-colors duration-300 relative group">
+                        Inicio
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-televisa-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#programacion" class="text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-televisa-red dark:hover:text-televisa-gold transition-colors duration-300 relative group">
+                        Programación
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-televisa-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#canales" class="text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-televisa-red dark:hover:text-televisa-gold transition-colors duration-300 relative group">
+                        Canales
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-televisa-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#series" class="text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-televisa-red dark:hover:text-televisa-gold transition-colors duration-300 relative group">
+                        Series
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-televisa-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#deportes" class="text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-televisa-red dark:hover:text-televisa-gold transition-colors duration-300 relative group">
+                        Deportes
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-televisa-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <!-- Controles -->
+                <div class="flex items-center gap-4">
+                    <!-- Reloj -->
+                    <div class="hidden md:flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <svg class="w-4 h-4 text-televisa-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span id="horaActual" class="text-sm font-bold text-gray-800 dark:text-gray-200">--:--:--</span>
+                    </div>
+                    
+                    <!-- Botón Tema -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300 border border-gray-200 dark:border-gray-700" title="Cambiar tema">
+                        <svg id="themeIcon" class="w-5 h-5 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Buscador -->
+                    <div class="relative hidden sm:block">
+                        <input type="text" 
+                               id="buscador" 
+                               placeholder="Buscar programa..." 
+                               class="w-48 lg:w-64 px-4 py-2 pl-10 bg-gray-100 dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:outline-none focus:border-televisa-red transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400">
+                        <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300" title="Menú">
+                        <svg class="w-6 h-6 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menú Móvil -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-4">
+                <div class="flex flex-col gap-2">
+                    <a href="#inicio" class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300">Inicio</a>
+                    <a href="#programacion" class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300">Programación</a>
+                    <a href="#canales" class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300">Canales</a>
+                    <a href="#series" class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300">Series</a>
+                    <a href="#deportes" class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300">Deportes</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ==================== HERO PRINCIPAL ==================== -->
+    <section id="inicio" class="relative pt-20">
+        <div class="relative h-[600px] md:h-[700px] overflow-hidden">
+            <!-- Imagen de fondo del Hero -->
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&h=1080&fit=crop" 
+                 alt="Teatro Televisa" 
+                 class="absolute inset-0 w-full h-full object-cover">
+            
+            <!-- Overlay gradiente -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            
+            <!-- Contenido -->
+            <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="px-4 py-2 bg-televisa-red text-white text-sm font-bold rounded-full flex items-center gap-2">
+                            <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                            EN VIVO AHORA
+                        </span>
+                        <span class="px-4 py-2 bg-televisa-gold text-gray-900 text-sm font-bold rounded-full">
+                            ⭐ PREMIUM
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
+                        El Secreto de
+                        <span class="block text-televisa-gold">la Familia</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                        Una historia épica de amor, traición y secretos familiares que cambiará 
+                        el destino de dos generaciones. Protagonizada por las estrellas más 
+                        brillantes de Televisa.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('programacion')" 
+                                class="px-8 py-4 bg-white text-televisa-red rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl flex items-center justify-center gap-2">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Ver Transmisión
+                        </button>
+                        
+                        <button onclick="showProgramDetails(5)" 
+                                class="px-8 py-4 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white rounded-xl font-bold text-lg transition-all duration-300 border-2 border-white/40 flex items-center justify-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Más Detalles
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex gap-8 mt-12">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-white">4.9</p>
+                            <p class="text-sm text-gray-300">Rating</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-white">2.5M</p>
+                            <p class="text-sm text-gray-300">Espectadores</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-white">21:00</p>
+                            <p class="text-sm text-gray-300">Horario</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== FILTRO DE CANALES ==================== -->
+    <section id="canales" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Nuestros Canales</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400">Selecciona un canal para ver su programación completa</p>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-4 mb-12" id="channelFilters">
+            <button onclick="filterByChannel('todas', this)" class="px-6 py-3 rounded-xl font-semibold transition-all duration-300 active-tab" data-channel="todas">
+                Todos los Canales
+            </button>
+            <button onclick="filterByChannel('las-estrellas', this)" class="px-6 py-3 rounded-xl font-semibold transition-all duration-300 inactive-tab" data-channel="las-estrellas">
+                ⭐ Las Estrellas
+            </button>
+            <button onclick="filterByChannel('canal-5', this)" class="px-6 py-3 rounded-xl font-semibold transition-all duration-300 inactive-tab" data-channel="canal-5">
+                🎯 Canal 5
+            </button>
+            <button onclick="filterByChannel('foro-tv', this)" class="px-6 py-3 rounded-xl font-semibold transition-all duration-300 inactive-tab" data-channel="foro-tv">
+                📰 N+ / ForoTV
+            </button>
+            <button onclick="filterByChannel('tudn', this)" class="px-6 py-3 rounded-xl font-semibold transition-all duration-300 inactive-tab" data-channel="tudn">
+                ⚽ TUDN
+            </button>
+        </div>
+        
+        <!-- Parrilla de Programación -->
+        <div id="programacion" class="space-y-12">
+            <!-- Matutino -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-10 bg-televisa-gold rounded-full"></div>
+                    <h3 class="text-2xl font-bold">🌅 Matutino</h3>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">6:00 - 12:00</span>
+                </div>
+                <div id="matutino" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Vespertino -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-10 bg-televisa-orange rounded-full"></div>
+                    <h3 class="text-2xl font-bold">☀️ Vespertino</h3>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">12:00 - 19:00</span>
+                </div>
+                <div id="vespertino" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Estelar -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-10 bg-televisa-red rounded-full"></div>
+                    <h3 class="text-2xl font-bold">🌟 Estelar / Primetime</h3>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">19:00 - 00:00</span>
+                </div>
+                <div id="estelar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN SERIES ==================== -->
+    <section id="series" class="bg-gradient-to-b from-transparent via-gray-100 dark:via-gray-800/50 to-transparent py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Series y Novelas</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400">Las producciones más exitosas de Televisa</p>
+            </div>
+            
+            <div id="seriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN DEPORTES ==================== -->
+    <section id="deportes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Deportes en Vivo</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400">La mejor cobertura deportiva de México</p>
+        </div>
+        
+        <div id="deportesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Se llena dinámicamente -->
+        </div>
+    </section>
+    
+    <!-- ==================== MODAL DE DETALLES ==================== -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border-4 border-televisa-red shadow-2xl">
+            <div class="relative">
+                <img id="modalImage" src="" alt="" class="w-full h-64 object-cover rounded-t-2xl">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent rounded-t-2xl"></div>
+                
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/40 transition-all duration-300">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                
+                <div class="absolute bottom-4 left-6">
+                    <h3 id="modalTitle" class="text-3xl font-bold text-white"></h3>
+                    <p id="modalSubtitle" class="text-gray-300"></p>
+                </div>
+            </div>
+            
+            <div class="p-6 md:p-8">
+                <div id="modalContent" class="space-y-6">
+                    <!-- Contenido dinámico -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-gray-900 text-white py-12 border-t-4 border-televisa-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-televisa-red">TELEVISA</span> HUB
+                    </h4>
+                    <p class="text-gray-400 text-sm">Tu portal definitivo para la programación de Televisa. Entretenimiento, noticias y deportes en un solo lugar.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Enlaces Rápidos</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-televisa-gold transition-colors">Inicio</a></li>
+                        <li><a href="#programacion" class="hover:text-televisa-gold transition-colors">Programación</a></li>
+                        <li><a href="#canales" class="hover:text-televisa-gold transition-colors">Canales</a></li>
+                        <li><a href="#series" class="hover:text-televisa-gold transition-colors">Series</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Canales</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Las Estrellas</li>
+                        <li>Canal 5</li>
+                        <li>N+ / ForoTV</li>
+                        <li>TUDN</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Contacto</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>📧 info@televisahub.com</li>
+                        <li>📱 +52 (55) 1234-5678</li>
+                        <li>📍 Ciudad de México, México</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400 text-sm">© 2024 Televisa Hub. Todos los derechos reservados.</p>
+                <p class="text-gray-500 text-xs mt-2">Portal informativo no oficial. Todas las marcas pertenecen a sus respectivos propietarios.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== BASE DE DATOS CON IMÁGENES REALES ====================
+        const programs = [
+            // LAS ESTRELLAS - MATUTINO
+            {
+                id: 1,
+                channel: 'las-estrellas',
+                name: 'Despierta América',
+                genre: 'Magazine',
+                time: '07:00',
+                schedule: 'matutino',
+                isLive: true,
+                cast: 'Alan Tacher, Raúl Araiza, Andrea Legarreta',
+                description: 'El magazine matutino más visto de México con noticias, entretenimiento, entrevistas exclusivas y los mejores segmentos para empezar el día.',
+                image: 'https://images.unsplash.com/photo-1586899028174-e7098604235b?w=800&h=600&fit=crop&q=80',
+                rating: 4.5,
+                seasons: 18,
+                viewers: '2.3M'
+            },
+            {
+                id: 2,
+                channel: 'las-estrellas',
+                name: 'Venga la Alegría',
+                genre: 'Variedades',
+                time: '09:00',
+                schedule: 'matutino',
+                isLive: false,
+                cast: 'Kristal Silva, Horacio Villalobos',
+                description: 'Programa de variedades con invitados especiales, concursos, música en vivo y mucha diversión para toda la familia.',
+                image: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=800&h=600&fit=crop&q=80',
+                rating: 4.2,
+                seasons: 12,
+                viewers: '1.8M'
+            },
+            
+            // LAS ESTRELLAS - VESPERTINO
+            {
+                id: 3,
+                channel: 'las-estrellas',
+                name: 'La Rosa de Guadalupe',
+                genre: 'Drama',
+                time: '16:00',
+                schedule: 'vespertino',
+                isLive: false,
+                cast: 'Elenco rotativo',
+                description: 'Historias que inspiran y conmueven, basadas en casos reales que muestran milagros de la vida y la fe.',
+                image: 'https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=800&h=600&fit=crop&q=80',
+                rating: 4.8,
+                seasons: 15,
+                viewers: '3.1M'
+            },
+            {
+                id: 4,
+                channel: 'las-estrellas',
+                name: 'Como dice el dicho',
+                genre: 'Drama',
+                time: '17:00',
+                schedule: 'vespertino',
+                isLive: false,
+                cast: 'Sergio Corona, Wendy González',
+                description: 'Cada capítulo relata una historia vinculada a un popular refrán mexicano, con lecciones de vida y valores.',
+                image: 'https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=800&h=600&fit=crop&q=80',
+                rating: 4.6,
+                seasons: 10,
+                viewers: '2.7M'
+            },
+            
+            // LAS ESTRELLAS - ESTELAR
+            {
+                id: 5,
+                channel: 'las-estrellas',
+                name: 'El Secreto de la Familia',
+                genre: 'Telenovela',
+                time: '21:00',
+                schedule: 'estelar',
+                isLive: true,
+                cast: 'Angelique Boyer, Sebastián Rulli, Helena Rojo',
+                description: 'Una historia épica de amor, traición y secretos familiares que cambiará el destino de dos generaciones.',
+                image: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&h=600&fit=crop&q=80',
+                rating: 4.9,
+                seasons: 1,
+                viewers: '4.5M'
+            },
+            {
+                id: 6,
+                channel: 'las-estrellas',
+                name: 'Noticiero Estelar',
+                genre: 'Noticias',
+                time: '22:30',
+                schedule: 'estelar',
+                isLive: false,
+                cast: 'Denise Maerker, Carlos Loret de Mola',
+                description: 'El resumen informativo más completo con las noticias más importantes del día, análisis y reportajes especiales.',
+                image: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800&h=600&fit=crop&q=80',
+                rating: 4.7,
+                seasons: 20,
+                viewers: '3.8M'
+            },
+            
+            // CANAL 5 - MATUTINO
+            {
+                id: 7,
+                channel: 'canal-5',
+                name: 'El Chavo del 8',
+                genre: 'Comedia',
+                time: '08:00',
+                schedule: 'matutino',
+                isLive: false,
+                cast: 'Roberto Gómez Bolaños, Ramón Valdés, Carlos Villagrán',
+                description: 'Las divertidas aventuras del Chavo, Quico, la Chilindrina y todos los vecinos de la vecindad.',
+                image: 'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=800&h=600&fit=crop&q=80',
+                rating: 5.0,
+                seasons: 7,
+                viewers: '5.2M'
+            },
+            {
+                id: 8,
+                channel: 'canal-5',
+                name: 'Dragon Ball Z',
+                genre: 'Anime',
+                time: '10:30',
+                schedule: 'matutino',
+                isLive: false,
+                cast: 'Doblaje original',
+                description: 'La saga más icónica del anime llega a Canal 5 con todas las batallas épicas de Goku y sus amigos.',
+                image: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&h=600&fit=crop&q=80',
+                rating: 4.9,
+                seasons: 9,
+                viewers: '2.9M'
+            },
+            
+            // CANAL 5 - VESPERTINO
+            {
+                id: 9,
+                channel: 'canal-5',
+                name: 'Los Simpson',
+                genre: 'Comedia',
+                time: '15:00',
+                schedule: 'vespertino',
+                isLive: false,
+                cast: 'Homer, Marge, Bart, Lisa y Maggie',
+                description: 'La familia más famosa de Springfield llega con sus divertidas aventuras y sátira social.',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&h=600&fit=crop&q=80',
+                rating: 4.8,
+                seasons: 34,
+                viewers: '2.5M'
+            },
+            
+            // FORO TV - MATUTINO
+            {
+                id: 10,
+                channel: 'foro-tv',
+                name: 'Noticias AM',
+                genre: 'Noticias',
+                time: '06:00',
+                schedule: 'matutino',
+                isLive: true,
+                cast: 'Equipo de noticias',
+                description: 'Cobertura completa de las noticias más importantes al iniciar el día con análisis y reportajes.',
+                image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop&q=80',
+                rating: 4.4,
+                seasons: 15,
+                viewers: '1.5M'
+            },
+            
+            // FORO TV - ESTELAR
+            {
+                id: 11,
+                channel: 'foro-tv',
+                name: 'Análisis Político',
+                genre: 'Opinión',
+                time: '20:00',
+                schedule: 'estelar',
+                isLive: false,
+                cast: 'Analistas invitados',
+                description: 'Debate y análisis de los temas más relevantes de la política nacional e internacional.',
+                image: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&h=600&fit=crop&q=80',
+                rating: 4.3,
+                seasons: 8,
+                viewers: '1.2M'
+            },
+            
+            // TUDN - VESPERTINO
+            {
+                id: 12,
+                channel: 'tudn',
+                name: 'Fútbol Liga MX',
+                genre: 'Deportes',
+                time: '19:00',
+                schedule: 'vespertino',
+                isLive: true,
+                cast: 'Comentaristas TUDN',
+                description: 'El mejor fútbol mexicano en vivo con la cobertura más completa y análisis experto.',
+                image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&h=600&fit=crop&q=80',
+                rating: 4.7,
+                seasons: 12,
+                viewers: '3.5M'
+            },
+            
+            // TUDN - ESTELAR
+            {
+                id: 13,
+                channel: 'tudn',
+                name: 'Boxeo Estelar',
+                genre: 'Deportes',
+                time: '21:00',
+                schedule: 'estelar',
+                isLive: false,
+                cast: 'Peleadores estelares',
+                description: 'Las mejores peleas de boxeo con los campeones del momento y las rivalidades más intensas.',
+                image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&h=600&fit=crop&q=80',
+                rating: 4.6,
+                seasons: 10,
+                viewers: '2.1M'
+            },
+            
+            // CANAL 5 - ESTELAR
+            {
+                id: 14,
+                channel: 'canal-5',
+                name: 'Película Estelar',
+                genre: 'Cine',
+                time: '20:00',
+                schedule: 'estelar',
+                isLive: false,
+                cast: 'Actores de Hollywood',
+                description: 'Los mejores estrenos cinematográficos directamente a tu pantalla con películas de todos los géneros.',
+                image: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800&h=600&fit=crop&q=80',
+                rating: 4.5,
+                seasons: 25,
+                viewers: '1.9M'
+            },
+            
+            // SERIES ADICIONALES
+            {
+                id: 15,
+                channel: 'las-estrellas',
+                name: 'Rubí',
+                genre: 'Telenovela',
+                time: '18:00',
+                schedule: 'vespertino',
+                isLive: false,
+                cast: 'Bárbara Mori, Eduardo Santamarina',
+                description: 'La historia de una mujer ambiciosa dispuesta a todo por alcanzar sus sueños de riqueza y poder.',
+                image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&h=600&fit=crop&q=80',
+                rating: 4.8,
+                seasons: 1,
+                viewers: '2.8M'
+            },
+            
+            {
+                id: 16,
+                channel: 'canal-5',
+                name: 'Malcolm el de en medio',
+                genre: 'Comedia',
+                time: '12:00',
+                schedule: 'matutino',
+                isLive: false,
+                cast: 'Frankie Muniz, Bryan Cranston',
+                description: 'Las hilarantes aventuras de Malcolm, un niño genio atrapado en una familia completamente disfuncional.',
+                image: 'https://images.unsplash.com/photo-1533158326339-7f3cf2404354?w=800&h=600&fit=crop&q=80',
+                rating: 4.7,
+                seasons: 7,
+                viewers: '1.7M'
+            },
+        ];
+        
+        // ==================== FUNCIONES DE UTILIDAD ====================
+        let currentChannel = 'todas';
+        let currentSearch = '';
+        
+        function formatTime(time) {
+            return `${time} HRS`;
+        }
+        
+        function getCurrentTime() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+        
+        function isProgramLive(program) {
+            if (!program.isLive) return false;
+            const currentTime = getCurrentTime();
+            const [programHour] = program.time.split(':').map(Number);
+            const [currentHour, currentMinute] = currentTime.split(':').map(Number);
+            const diffMinutes = (currentHour * 60 + currentMinute) - (programHour * 60);
+            return diffMinutes >= 0 && diffMinutes < 60;
+        }
+        
+        // ==================== FUNCIONES DE RENDERIZADO ====================
+        function renderSchedule() {
+            const schedules = {
+                matutino: document.getElementById('matutino'),
+                vespertino: document.getElementById('vespertino'),
+                estelar: document.getElementById('estelar')
+            };
+            
+            Object.values(schedules).forEach(container => container.innerHTML = '');
+            
+            let filteredPrograms = programs;
+            if (currentChannel !== 'todas') {
+                filteredPrograms = filteredPrograms.filter(p => p.channel === currentChannel);
+            }
+            if (currentSearch) {
+                filteredPrograms = filteredPrograms.filter(p => 
+                    p.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    p.genre.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    p.channel.toLowerCase().includes(currentSearch.toLowerCase())
+                );
+            }
+            
+            filteredPrograms.forEach(program => {
+                if (schedules[program.schedule]) {
+                    const card = createProgramCard(program);
+                    schedules[program.schedule].appendChild(card);
+                }
+            });
+            
+            Object.values(schedules).forEach((container) => {
+                if (container.children.length === 0) {
+                    const message = document.createElement('div');
+                    message.className = 'col-span-full text-center py-12 text-gray-500 dark:text-gray-400';
+                    message.innerHTML = `
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <p class="text-lg font-semibold">No hay programas en esta franja horaria</p>
+                    `;
+                    container.appendChild(message);
+                }
+            });
+        }
+        
+        function createProgramCard(program) {
+            const card = document.createElement('div');
+            const isLive = isProgramLive(program);
+            
+            const channelColors = {
+                'las-estrellas': 'border-televisa-red',
+                'canal-5': 'border-televisa-gold',
+                'foro-tv': 'border-televisa-blue',
+                'tudn': 'border-televisa-green'
+            };
+            
+            card.className = `card-hover bg-white dark:bg-gray-800 rounded-xl overflow-hidden cursor-pointer border-2 ${channelColors[program.channel] || 'border-gray-200 dark:border-gray-700'} shadow-lg`;
+            
+            card.innerHTML = `
+                <div class="relative h-48 overflow-hidden">
+                    <img src="${program.image}" alt="${program.name}" class="program-img">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    
+                    <div class="absolute top-3 left-3">
+                        <span class="px-3 py-1 bg-white/90 dark:bg-gray-900/90 text-gray-900 dark:text-white text-xs font-bold rounded-full">
+                            ${formatTime(program.time)}
+                        </span>
+                    </div>
+                    
+                    ${isLive ? `
+                        <div class="absolute top-3 right-3">
+                            <span class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full flex items-center gap-1.5">
+                                <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                                EN VIVO
+                            </span>
+                        </div>
+                    ` : `
+                        <div class="absolute top-3 right-3">
+                            <span class="px-3 py-1 bg-gray-800/80 text-white text-xs font-semibold rounded-full">
+                                PRÓXIMAMENTE
+                            </span>
+                        </div>
+                    `}
+                    
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <h4 class="text-lg font-bold text-white">${program.name}</h4>
+                        <p class="text-sm text-gray-300">${program.genre}</p>
+                    </div>
+                </div>
+                
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold text-gray-600 dark:text-gray-400 capitalize">
+                            ${program.channel.replace('-', ' ')}
+                        </span>
+                        <div class="flex items-center gap-1">
+                            <span class="text-televisa-gold">★</span>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">${program.rating}</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="showProgramDetails(${program.id})" 
+                            class="w-full px-4 py-2 bg-televisa-red hover:bg-red-700 text-white rounded-lg text-sm font-semibold transition-colors duration-300">
+                        Ver Detalles
+                    </button>
+                </div>
+            `;
+            
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('button')) {
+                    showProgramDetails(program.id);
+                }
+            });
+            
+            return card;
+        }
+        
+        function renderSeries() {
+            const seriesGrid = document.getElementById('seriesGrid');
+            const series = programs.filter(p => 
+                p.genre === 'Telenovela' || 
+                p.genre === 'Drama' || 
+                p.genre === 'Comedia'
+            );
+            
+            seriesGrid.innerHTML = series.slice(0, 8).map(program => `
+                <div class="card-hover bg-white dark:bg-gray-800 rounded-xl overflow-hidden cursor-pointer shadow-lg" 
+                     onclick="showProgramDetails(${program.id})">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${program.image}" alt="${program.name}" class="program-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-1 bg-televisa-red text-white text-xs font-bold rounded-full">${program.genre}</span>
+                                <span class="px-2 py-1 bg-televisa-gold text-gray-900 text-xs font-bold rounded-full">★ ${program.rating}</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">${program.name}</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">${program.cast}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500 dark:text-gray-500">${program.seasons} temporadas</span>
+                            <span class="text-xs text-televisa-red dark:text-televisa-gold font-semibold">Ver más →</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderSports() {
+            const sportsGrid = document.getElementById('deportesGrid');
+            const sports = programs.filter(p => p.genre === 'Deportes');
+            
+            sportsGrid.innerHTML = sports.map(program => `
+                <div class="card-hover bg-white dark:bg-gray-800 rounded-xl overflow-hidden cursor-pointer shadow-lg" 
+                     onclick="showProgramDetails(${program.id})">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${program.image}" alt="${program.name}" class="program-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        
+                        ${isProgramLive(program) ? `
+                            <div class="absolute top-3 right-3">
+                                <span class="px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full flex items-center gap-1.5">
+                                    <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                                    EN VIVO
+                                </span>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="absolute bottom-3 left-3">
+                            <h4 class="text-lg font-bold text-white">${program.name}</h4>
+                            <p class="text-sm text-gray-300">${formatTime(program.time)}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-600 dark:text-gray-400">${program.channel.replace('-', ' ')}</span>
+                            <span class="text-xs text-televisa-green font-semibold">${program.viewers} espectadores</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // ==================== FUNCIONES DE INTERACCIÓN ====================
+        function filterByChannel(channel, button) {
+            currentChannel = channel;
+            
+            document.querySelectorAll('[data-channel]').forEach(btn => {
+                if (btn === button) {
+                    btn.className = 'px-6 py-3 rounded-xl font-semibold transition-all duration-300 active-tab';
+                } else {
+                    btn.className = 'px-6 py-3 rounded-xl font-semibold transition-all duration-300 inactive-tab';
+                }
+            });
+            
+            renderSchedule();
+        }
+        
+        function showProgramDetails(programId) {
+            const program = programs.find(p => p.id === programId);
+            if (!program) return;
+            
+            const modal = document.getElementById('modalOverlay');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalImage.src = program.image;
+            modalImage.alt = program.name;
+            modalTitle.textContent = program.name;
+            modalSubtitle.textContent = `${program.genre} • ${formatTime(program.time)}`;
+            
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Canal</p>
+                        <p class="font-semibold capitalize text-gray-900 dark:text-white">${program.channel.replace('-', ' ')}</p>
+                    </div>
+                    <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Estado</p>
+                        <p class="font-semibold ${isProgramLive(program) ? 'text-red-600' : 'text-gray-900 dark:text-white'}">
+                            ${isProgramLive(program) ? 'Transmitiendo ahora' : 'Próximamente'}
+                        </p>
+                    </div>
+                    <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Rating</p>
+                        <p class="font-semibold text-televisa-gold">★ ${program.rating}/5.0</p>
+                    </div>
+                    <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Temporadas</p>
+                        <p class="font-semibold text-gray-900 dark:text-white">${program.seasons}</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-televisa-red dark:text-televisa-gold mb-2 text-lg">Sinopsis</h4>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">${program.description}</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-televisa-red dark:text-televisa-gold mb-2 text-lg">Elenco Principal</h4>
+                    <p class="text-gray-700 dark:text-gray-300">${program.cast}</p>
+                </div>
+                
+                <div class="flex gap-4 pt-4">
+                    <button class="flex-1 px-6 py-3 bg-televisa-red hover:bg-red-700 text-white rounded-lg font-semibold transition-colors duration-300">
+                        <span class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Ver Ahora
+                        </span>
+                    </button>
+                    <button class="flex-1 px-6 py-3 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-lg font-semibold transition-colors duration-300">
+                        <span class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                            </svg>
+                            Agregar a Favoritos
+                        </span>
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                `;
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                themeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                `;
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // ==================== EVENT LISTENERS ====================
+        document.getElementById('buscador').addEventListener('input', function() {
+            currentSearch = this.value;
+            renderSchedule();
+        });
+        
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // ==================== RELOJ EN VIVO ====================
+        function updateClock() {
+            const now = new Date();
+            const timeString = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+            document.getElementById('horaActual').textContent = timeString;
+        }
+        
+        // ==================== INICIALIZACIÓN ====================
+        function initialize() {
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            renderSchedule();
+            renderSeries();
+            renderSports();
+            
+            setInterval(() => {
+                renderSchedule();
+            }, 60000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+</html>
